@@ -1,0 +1,61 @@
+{
+  "scope": "Exact finite rational identity and constant checks; not Lean compilation",
+  "cases": [
+    {
+      "wheel": 30,
+      "cutoff": 30,
+      "omitted_prime": 7,
+      "window": 512,
+      "model_identity_inputs": 60,
+      "d0_exact": "54473/55440",
+      "threshold_exact": "54473/1540",
+      "energy_exact": "24211037555165335117/1889395523592192000",
+      "energy_decimal": 12.814171121319465,
+      "lower_bound_exact": "8/81",
+      "lower_bound_decimal": 0.09876543209876543,
+      "passed": true
+    },
+    {
+      "wheel": 30,
+      "cutoff": 60,
+      "omitted_prime": 7,
+      "window": 512,
+      "model_identity_inputs": 60,
+      "d0_exact": "105797453/64096032",
+      "threshold_exact": "317392359/5341336",
+      "energy_exact": "1700504769245582529747844986977595079/122065117622718167685807854714880000",
+      "energy_decimal": 13.93112792879571,
+      "lower_bound_exact": "8/81",
+      "lower_bound_decimal": 0.09876543209876543,
+      "passed": true
+    },
+    {
+      "wheel": 210,
+      "cutoff": 210,
+      "omitted_prime": 11,
+      "window": 512,
+      "model_identity_inputs": 420,
+      "d0_exact": "11547552977666172403837727/4996472256287664035083200",
+      "threshold_exact": "11547552977666172403837727/49964722562876640350832",
+      "energy_exact": "2363193070352135897721411434765768021332273721779622586555919369733391539882792970220185579295185109/623237994012288188340298332970608882092855895362167910838211754661503757169455863576926617600000000",
+      "energy_decimal": 3.7917987880333586,
+      "lower_bound_exact": "8/625",
+      "lower_bound_decimal": 0.0128,
+      "passed": true
+    },
+    {
+      "wheel": 210,
+      "cutoff": 240,
+      "omitted_prime": 11,
+      "window": 512,
+      "model_identity_inputs": 420,
+      "d0_exact": "692202212205714468591820463/282300682480253017982200800",
+      "threshold_exact": "692202212205714468591820463/2823006824802530179822008",
+      "energy_exact": "382768815587743213511575454856602259240605546621004187412157244998914500373328414048965691941630649295677649/101617310198637390680356613143557068788400310692093617101053724556737635898064608362193905490336153600000000",
+      "energy_decimal": 3.7667678355146608,
+      "lower_bound_exact": "8/625",
+      "lower_bound_decimal": 0.0128,
+      "passed": true
+    }
+  ]
+}

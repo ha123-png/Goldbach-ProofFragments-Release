@@ -1,0 +1,129 @@
+{
+  "index_sha256": "381489063ca89bef1bbe8fbcfa86ab871247c86dcb42983438a35755d5d405c7",
+  "git_snapshot": "3f1a969ed660999407c1f2d737be83ab9a5114f7",
+  "roots": [
+    {
+      "root": "Conjectures.Cuts.Task759a0ee7f6e84185be9fcd56",
+      "community_count_including_root": 16,
+      "closure_complete": true,
+      "missing_sources": [],
+      "modules": [
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+        "Conjectures.Cuts.Task1a84cf0e5a18f577266c9f75",
+        "Conjectures.Cuts.Task205278aa2a17617033c3bd76",
+        "Conjectures.Cuts.Task35367600d00bd4ca195f37ae",
+        "Conjectures.Cuts.Task37c554ff148b52930367d702",
+        "Conjectures.Cuts.Task67355b135a5a1ae0ca134930",
+        "Conjectures.Cuts.Task6f12aa5e951b69594961b022",
+        "Conjectures.Cuts.Task7009fae2c18e45438884b677",
+        "Conjectures.Cuts.Task7297637066adea8289a754b2",
+        "Conjectures.Cuts.Task759a0ee7f6e84185be9fcd56",
+        "Conjectures.Cuts.Task875e5842896d193009aad8d8",
+        "Conjectures.Cuts.Task9517ac57ee2129528abaeb93",
+        "Conjectures.Cuts.Taska94d632967570e9e5d4aeac8",
+        "Conjectures.Cuts.Taskeceaf3483a0ccb96f1573838",
+        "Conjectures.Goldbach.RhSchoenfeldPsi",
+        "Conjectures.Goldbach.ZetaTruncatedExplicitPsi"
+      ]
+    },
+    {
+      "root": "Conjectures.Cuts.Taskf8b359064b599a6e3ae676e9",
+      "community_count_including_root": 16,
+      "closure_complete": true,
+      "missing_sources": [],
+      "modules": [
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+        "Conjectures.Cuts.Task13c79ee6587a766928235438",
+        "Conjectures.Cuts.Task1a84cf0e5a18f577266c9f75",
+        "Conjectures.Cuts.Task205278aa2a17617033c3bd76",
+        "Conjectures.Cuts.Task37c554ff148b52930367d702",
+        "Conjectures.Cuts.Task405ad22f3ddbf08b772029c0",
+        "Conjectures.Cuts.Task67355b135a5a1ae0ca134930",
+        "Conjectures.Cuts.Task7009fae2c18e45438884b677",
+        "Conjectures.Cuts.Task7297637066adea8289a754b2",
+        "Conjectures.Cuts.Task875e5842896d193009aad8d8",
+        "Conjectures.Cuts.Task9517ac57ee2129528abaeb93",
+        "Conjectures.Cuts.Taska94d632967570e9e5d4aeac8",
+        "Conjectures.Cuts.Taskeceaf3483a0ccb96f1573838",
+        "Conjectures.Cuts.Taskf8b359064b599a6e3ae676e9",
+        "Conjectures.Goldbach.MertensSmallRangeCert",
+        "Conjectures.Goldbach.RhSchoenfeldPsi"
+      ]
+    },
+    {
+      "root": "Conjectures.Cuts.Task9f2b88239ba966498cc328f7",
+      "community_count_including_root": 16,
+      "closure_complete": true,
+      "missing_sources": [],
+      "modules": [
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+        "Conjectures.Cuts.Task13c79ee6587a766928235438",
+        "Conjectures.Cuts.Task1a84cf0e5a18f577266c9f75",
+        "Conjectures.Cuts.Task205278aa2a17617033c3bd76",
+        "Conjectures.Cuts.Task37c554ff148b52930367d702",
+        "Conjectures.Cuts.Task405ad22f3ddbf08b772029c0",
+        "Conjectures.Cuts.Task67355b135a5a1ae0ca134930",
+        "Conjectures.Cuts.Task7009fae2c18e45438884b677",
+        "Conjectures.Cuts.Task7297637066adea8289a754b2",
+        "Conjectures.Cuts.Task875e5842896d193009aad8d8",
+        "Conjectures.Cuts.Task9517ac57ee2129528abaeb93",
+        "Conjectures.Cuts.Task9f2b88239ba966498cc328f7",
+        "Conjectures.Cuts.Taska94d632967570e9e5d4aeac8",
+        "Conjectures.Cuts.Taskeceaf3483a0ccb96f1573838",
+        "Conjectures.Goldbach.MertensSmallRangeCert",
+        "Conjectures.Goldbach.RhSchoenfeldPsi"
+      ]
+    },
+    {
+      "root": "Conjectures.Cuts.Taskf59822225344d48a70aa20eb",
+      "community_count_including_root": 17,
+      "closure_complete": true,
+      "missing_sources": [],
+      "modules": [
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+        "Conjectures.Cuts.Task13c79ee6587a766928235438",
+        "Conjectures.Cuts.Task1a84cf0e5a18f577266c9f75",
+        "Conjectures.Cuts.Task205278aa2a17617033c3bd76",
+        "Conjectures.Cuts.Task37c554ff148b52930367d702",
+        "Conjectures.Cuts.Task405ad22f3ddbf08b772029c0",
+        "Conjectures.Cuts.Task67355b135a5a1ae0ca134930",
+        "Conjectures.Cuts.Task7009fae2c18e45438884b677",
+        "Conjectures.Cuts.Task7297637066adea8289a754b2",
+        "Conjectures.Cuts.Task875e5842896d193009aad8d8",
+        "Conjectures.Cuts.Task9517ac57ee2129528abaeb93",
+        "Conjectures.Cuts.Task9f2b88239ba966498cc328f7",
+        "Conjectures.Cuts.Taska94d632967570e9e5d4aeac8",
+        "Conjectures.Cuts.Taskeceaf3483a0ccb96f1573838",
+        "Conjectures.Cuts.Taskf59822225344d48a70aa20eb",
+        "Conjectures.Goldbach.MertensSmallRangeCert",
+        "Conjectures.Goldbach.RhSchoenfeldPsi"
+      ]
+    },
+    {
+      "root": "Conjectures.Cuts.Task9615d83b85a862104b973d50",
+      "community_count_including_root": 17,
+      "closure_complete": true,
+      "missing_sources": [],
+      "modules": [
+        "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+        "Conjectures.Cuts.Task13c79ee6587a766928235438",
+        "Conjectures.Cuts.Task1a84cf0e5a18f577266c9f75",
+        "Conjectures.Cuts.Task205278aa2a17617033c3bd76",
+        "Conjectures.Cuts.Task37c554ff148b52930367d702",
+        "Conjectures.Cuts.Task405ad22f3ddbf08b772029c0",
+        "Conjectures.Cuts.Task67355b135a5a1ae0ca134930",
+        "Conjectures.Cuts.Task7009fae2c18e45438884b677",
+        "Conjectures.Cuts.Task7297637066adea8289a754b2",
+        "Conjectures.Cuts.Task875e5842896d193009aad8d8",
+        "Conjectures.Cuts.Task9517ac57ee2129528abaeb93",
+        "Conjectures.Cuts.Task9615d83b85a862104b973d50",
+        "Conjectures.Cuts.Task9f2b88239ba966498cc328f7",
+        "Conjectures.Cuts.Taska94d632967570e9e5d4aeac8",
+        "Conjectures.Cuts.Taskeceaf3483a0ccb96f1573838",
+        "Conjectures.Goldbach.MertensSmallRangeCert",
+        "Conjectures.Goldbach.RhSchoenfeldPsi"
+      ]
+    }
+  ],
+  "unknown_nonexempt": []
+}

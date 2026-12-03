@@ -1,0 +1,42 @@
+{
+  "container_side": "4661/1000",
+  "unit_convention": "All x and y coordinates and core radii are in units of the parent square side. The third coordinate is the rational half-angle parameter t, with orientation ((1-t^2)/(1+t^2), 2t/(1+t^2)). Volumes use dx dy dt.",
+  "tilt_threshold": "109/100",
+  "original_anchor": ["1", "7/10", "1/3"],
+  "anchor_box": {
+    "x": ["241/250", "1"],
+    "y": ["699/1000", "359/500"],
+    "t": ["122/375", "128/375"]
+  },
+  "clipping_rule": "Retain only centers satisfying (c(t)+s(t))/2 <= x,y <= 4661/1000 - (c(t)+s(t))/2. Here c and s are positive. The original anchor lies on the bottom-wall boundary and x=1 is included by the left-wall condition. The subbox below is entirely legal at every t in the interval.",
+  "minimum_width": "217241/155509",
+  "maximum_wall_offset": "220241/314018",
+  "fully_legal_subbox": {
+    "x": ["241/250", "1"],
+    "y": ["351/500", "359/500"],
+    "t": ["122/375", "128/375"]
+  },
+  "legal_subbox_volume": "18/1953125",
+  "core": {
+    "center_physical": ["491/500", "177/250"],
+    "half_angle": "1/3",
+    "radius": "59/125",
+    "inset_physical": "7/250"
+  },
+  "parent_projection_upper_bound": "7603897150843927/15223570894253500",
+  "strict_projection_margin": "7888296282823/15223570894253500",
+  "containment": "The projection bound covers the whole closed anchor box before clipping. Thus the closed common core is contained in every open parent in the legal slice. Rules use intersections with the open common core.",
+  "platform": {
+    "source_sha256": "fc7780bebd059c8fae04c11744c7ae669e3feff749157324014fe566a69f9ea8",
+    "orbit_count": 381,
+    "rule_count": 3048,
+    "budget": 16940160,
+    "comparison_per_square": 996481,
+    "one_anchor_threshold": 996464
+  },
+  "direct_charge": 964821,
+  "blocked_charge": 999927,
+  "blocked_charge_surplus": 3463,
+  "blocking_rule": "Block a capacity-one rule image exactly when the convex hull of every original winning group meets the open common core. A different parent containing the whole winning group would contain its convex hull by openness and convexity, contradicting interior disjointness. The replay verifies pairwise intersection of winning groups and uses the original weights and D4 image multiplicities.",
+  "counting_scope": "A contradiction follows for 17 squares when one anchor lies in the legal slice and every other square satisfies the verified Taskcd246ba7422a3ce20e0bae50 legal predicate, so its charge is at least 996481. That predicate permits width <= 1.09 or center distance strictly above 1 from every wall. Simultaneous high-tilt wall anchors still require a separate charge lower bound or a joint argument."
+}

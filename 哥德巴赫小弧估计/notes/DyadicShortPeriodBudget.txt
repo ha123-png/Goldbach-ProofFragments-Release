@@ -1,0 +1,29 @@
+以下估计近平方根分母的短周期子集。
+
+令 L=1+log n。固定任意 A≥0。对标准近平方根弧的既约分母 q，写 q=2^v r，r 为奇数。这里处理 ord_r(2)≤L^A 的所有 q，约定 r=1 时周期为 1。该计数与分子、包阈值和素数振幅无关。
+
+1. 短周期分母计数。对任意整数 X,M,Y≥1，设 P_M=2∏_{1≤k≤M}(2^k−1)。若 q≤X、存在 1≤k≤M 使 r|2^k−1，则 q 的每个素因子都整除 P_M。由于 1≤P_M≤2^(M²+1)，其不同素因子不超过 M²+1 个。含至少一个 ≥Y 素因子的这类 q 至多 (M²+1)⌊X/Y⌋ 个。其余 q 都是 Y-平滑数，即所有素因子小于 Y。
+
+对 0<s<1，由 q≤X 时 1≤X^s q^(−s) 和有限欧拉乘积，Y-平滑整数的数量至多
+
+    X^s exp(Y^(1−s)/[(1−s)(1−2^(−s))]).
+
+此处令 a=2^(−s)，对所有相关素数有 0≤x=p^(−s)≤a<1，所以 (1−x)^−1=1+x/(1−x)≤exp(x/(1−a))。单调积分比较给 Σ_{p<Y}p^(−s)≤Y^(1−s)/(1−s)。这证明了所用显式平滑数上界。
+
+设 ℓ=1+log X，M≤ℓ^A，K=2A+B+2，Y=⌊ℓ^K⌋+1，并取 s=1−1/(2K)。则 Y^(1−s)=O(√ℓ)，故平滑部分 ≤X^s exp(O(√ℓ))。对固定 A、B，充分大的 X 使平滑部分 ≤X/ℓ^B，大素因子部分 ≤2X/ℓ^B。因此总数量 ≤3X/ℓ^B。取 X=⌊√n⌋，有 L≤3ℓ 对充分大的 n 成立。用指数 A+1（将 3^A 吸收到最后一项 ℓ）代入，得到任意固定 B 的 O_{A,B}(√n/L^B) 个分母。
+
+2. 真素数平方预算。标准近平方根弧的条件是 √n/L^8≤q≤√n 及 |t−a/q|≤1/(q√n)。取整数 H=Nat.sqrt(n)+1。社区 SqrtBandGRH.per_denominator_energy_l2 所用半径 R=H/(qn) 覆盖该弧，因为 H>√n。其条件 2≤n、q≤n、0<R≤1/24 以及 (n+1)R≥1 均成立于充分大的 n：R≤2/√n，且 H>q。近根分母 q>1，每个 0≤a≤q 的既约分子介于 1 与 q−1 之间，因而不同分子映入不同的 ZMod q 元素。
+
+源文件的 GoldbachGRHAnalytic.shifted_error_eq 将被积多项式识别为锐截真素数和 Θ_n(a/q+β) 减去局部整数模型。GoldbachGRHWindow.additiveModel_eq_moebius 将既约分子处的模型系数识别为 μ(q)/φ(q)。因此对每个这样的 q，全部既约分子的残差平方积分 ≤C√n L^4，模型平方积分 ≤(n+1)/φ(q)，后式由长度小于整圆的弧、整圆 Parseval 和 φ(q) 个既约分子给出。将 q 的不同素因子按递增次序写作 p_i，有 p_i≥i+1，故 q/φ(q)≤∏_{1≤i≤ω(q)}(i+1)/i=ω(q)+1≤1+log₂q。模型预算于是每 q 为 O(√n L^9)。合计所有短周期 q，再由 |z+w|²≤2|z|²+2|w|²，真素数平方积分为 O(n L^{9−B})。弧重叠只会增加这个上界。
+
+目标命题删除了 p³≤n 的素数。该短前缀的整圆平方积分 ≤n^(1/3)(log n)²，由 Parseval 得出。三角平方不等式从 Θ_n 转移至截断素数谱。取 B=12 即得 O(n/L³)，从而为 o(n/L²)。结论覆盖所有落在至少一个上述短周期近根弧的频率，包括目标积分中属于该子集的所有点。用于整个目标命题时，还要处理无短周期既约标准近根逼近的中段峰集。
+
+社区均方和对真素数的恒等式来源：
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Goldbach/FrontierSqrtModulusArcBand.lean#L2411
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Goldbach/FrontierGrhMediumZones.lean#L8922
+
+对照：Heath-Brown 与 Puchta 的第 6 引理引用 Gallagher 的同类低阶模数加权和。该引理给的是 ∑ μ²(q)q/φ(q)²≪log M，所以不能仅由它导出上面的稀疏计数。该文第 8 引理把整圆素数与重复幂混合二阶矩限制在 O(n)，与 n/2304 或 o(n) 仍有常数级缺口。其序列长度也和本任务不同。
+https://arxiv.org/pdf/math/0201299#page=16
+https://arxiv.org/pdf/math/0201299#page=21
+
+第 1 项的 Lean 文件是 DyadicShortPeriodCount.lean。第 2 项与题面的拼接为纸面推导。

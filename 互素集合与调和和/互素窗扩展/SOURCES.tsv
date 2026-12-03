@@ -1,0 +1,6 @@
+归档文件	原始来源	原始SHA256	处理方式
+search.cpp	互素窗口独立 C++ 搜索器	8d327ef654cc0c67deeb19b41784c8d5696b13cc628489f499c11a644650754e	原件
+search.log	C++ 独立搜索的输出	21815e71772d154793ee66a2cb2a09735c805748bbfd621a742bbb176125a81f	原件
+verify_extension.py	独立 Python 穷举核验程序	98eacf403fd71534b1ea6d69393fae6a9305fa1149eaaa65607b78a68567efe3	原件
+witnesses.json	独立搜索后的中国剩余定理见证	990768c5bba530324ad08f81f61f4c2e42e378c8d7372189127f274838c183cb	原件
+README.md	互素窗口搜索推导与复算说明	7342a2f340e04c35612bad22903d1a341c89184bd9cbb2cce3fb2a40d7e678ad	整理推导与确认范围

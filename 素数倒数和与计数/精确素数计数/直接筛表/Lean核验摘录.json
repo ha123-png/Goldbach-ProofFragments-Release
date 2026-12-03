@@ -1,0 +1,19 @@
+{
+  "DirectCells": {
+    "source_sha256": "472e4e4e397b6089665c8ef772e3a5f3a5a215b5f1bac53ac8fc14522cf5c81e",
+    "exit": 0,
+    "wall_seconds": 55.22,
+    "axioms": {
+      "MertensDirectCells.mertensConstant_le_finite": "propext, Classical.choice, Quot.sound",
+      "MertensDirectCells.frozen_lower_of_cells": "propext, Classical.choice, Quot.sound"
+    }
+  },
+  "StrictFromInclusive": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "verified_declaration": "MertensPaperTransfer.strict_from_inclusive"
+  }
+}

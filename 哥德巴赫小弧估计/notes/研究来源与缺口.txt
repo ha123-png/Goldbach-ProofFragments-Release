@@ -1,0 +1,181 @@
+
+指定目标是对所有充分大的 6 的倍数，将扩大有理弧以外、余弦平均超过 1/2、素数谱能量超过 n(1+log n)^4 的部分积分控制在 n/2304 以内。
+
+数学推导、核验与余项
+
+
+4. ResidualToFrozen.lean 将采样与网格预算接到目标命题，仍需远弧残差估计 hRem。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Cuts/Taske09c851025b79efb44eed763.lean#L5192
+
+6. 核对从平滑素数指数和转到锐截断和的路线时，可复用 GoldbachDensity.rational_arc_error 与 HalfW.Kn_bound、HalfW.conv_identity。后两项位于 Taskaec19519b37c8047b840a6b5。另需控制去平滑卷积在实际频率集合上的有理模型贡献；只估计卷积核不够。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Cuts/Taskaec19519b37c8047b840a6b5.lean#L3449
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Goldbach/GrhGoldbachExceptionDensity.lean#L6324
+
+7. 对远弧高峰可直接复用 FrontierDeepThreeQuartersSaving。其锐截断包含 n，权重为所有素数的 log p。源定理用 Main 的 LFunction_ne_zero_of_half_lt_re，结论是在其指定弧外对任意 η>0 有 |S|≤n^(3/4+η)。原弧的分母上限为 C=⌊n^(1/3)⌋，半径分子为 256 C floor(log₂(n+2))²；本地 FrontierArcInclusion.lean 已用固定 Lean 编译证明，这两参数最终均不超过 ⌊n^(2/5)⌋。PrimeToMangoldt.lean 已编译证明，包含 n 的全 Mangoldt 和与全素数和之差至多 2√n log n，并吸收平方、常数 256 与任意正指数余量。ResidualModelEnergy.lean 已编译证明，若在残差带上 256|M|²≤y，则该带的 y 倍测度不超过覆盖它的有理模型能量总和的 256 倍。真实社区定理 farModelEnergy_eventually_small 恰好控制这个总和。最终预算适配写在 FarResidualBudget.lean 与 UpperResidualLevels.lean，全量导入版本待核验。这个推导针对 lateFarRegion 的 y≥n^(3/2+ε) 各层。任务的原始区域更大，还需中间高度的残差测度估计。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Goldbach/FrontierDeepThreeQuartersSaving.lean#L54
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Cuts/Taske09c851025b79efb44eed763.lean#L4853
+
+8. 针对中段查到两项可以缩小待估区域的推导，尚待合并编译。第一，LongLag09.centres 与 interval_l2 允许逐二进单元选择不同的有理模型。利用 tl_moment 可控制 K>0.74 的活动格数；对重复选择的中心应先合并其互不相交的单元内部，再求模型积分。第二，SqrtBandGRH.per_denominator_energy_l2 对一个分母的全部剩余类一同求和。取 H=⌊√n⌋+1，先按分母合计各分子，再对 q≤√n/(1+log n)^8 求和，得到 O(n/log⁴n) 的素数残差平方积分。换权的 L² 误差只计一次。若两项均完成核验，远弧中间高度需进一步研究的是 1/2<K≤0.74 且每个标准 Dirichlet 逼近的分母均接近 √n 的点。积分依赖的是被 K 实际选中的分子。各模数上所有分子的总平方和界，单独使用时不能给出这项选择所需的节省。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Cuts/Task09ea2a1469e2d6e1faf982d8.lean#L1285
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Goldbach/FrontierSqrtModulusArcBand.lean#L2411
+
+9. 远弧高层适配已完成分段接口核验。FarResidualBudget 的检验使用从社区原文件提取的 26 项定义和 3 个显式定理参数。UpperResidualLevels 的远弧点态部分导入已编译的本地宽弧与换权引理，并使用 FrontierDeepThreeQuartersSaving 的原始声明作为参数；其积分预算与中段归约也已按精确接口通过 Lean。三项诊断均只报告 propext、Classical.choice 和 Quot.sound。现有证据覆盖这些分段接口，完整依赖链与最终命题尚无整体验证。将该点态界用于实际素数谱时需要相应的 Dirichlet GRH 输入。
+
+10. 远弧中等谱值。MiddleLevelFloor.lean 证明，谱值分层后保留的高度满足 y≥n^(1+2601/20000)(1+log n)^4。若 m 是尚未控制的残差带测度，而所用四次矩 B 满足 y²m≤4096B，则 B≤n^(2+2601/20000)(1+log n)^2/26214400000 足以满足该层预算。因而假设 B=O(n^2.13(1+log n)^d)，固定 d，仍有 1/20000 的幂次余量。尚未得到实际素数残差的这个估计。
+
+DirichletArcMultiplicity.lean 已证明标准弧的重数在有限个中心之外至多为 2，适用于所有分母 q≤√n。SparseNumeratorEnergy.lean 已证明单个分母上受限分子集的二次能量恰等于对角项加带符号的非对角和；用在题目上还需要控制实际素数剩余类系数的非对角项。PeakMassStability.lean 已证明固定可测频率集上，两个截断谱的截峰测度可以用谱差的平方积分比较。若选择不同截断 n 的平均路线，需要共同掩码上正截峰质量的平均界。
+
+11. 缩小积分区域后，已知小弧四次矩的 n^(5/2) 量级仍超过第 10 项预算。分子集具有固定正幂个数时，稀疏大筛的基数因子也只给常数量级。
+
+12. 近平方根分母上的低导子部分。令 H=√n，L=1+log n，H/L^8≤q≤H，|β|≤1/(qH)。对每个模 q 的 Dirichlet 角色 χ，将权重 log(p)χ(p) 的前缀减去主角色对应的完整整数前缀，再乘 e(kβ) 求和。仓库的 twisted_prime_interval 在其 GRH 前提下给出未调制前缀界 C H(log n)^2。有限 Abel 求和后，调制前缀至多 (1+2π)CHL^10。取导子≤q/L^24 的角色投影，对所有单位分子求和，Gauss 和导子界和角色正交性给出平方能量≤(q/L^24)((1+2π)CHL^10)^2。对 β 积分并合计所有上述分母，总量≤2((1+2π)C)^2 n/L^4。NearRootConductorBound.lean 已按实际素数权、主角色扣除式、Gauss 权和导子定义在 Lean 4.36.0 中编译通过。其显式前提是上述两个解析输入。每个分母只求和一次，各弧在实轴上可以重叠。
+
+剩下的导子 r>q/L^24，因此 r>√n/L^32，且 q/r<L^24。q 本身为素数时，所有非主角色都有 r=q。此时仍需控制包所选分子上真实素数谱的能量。这里的有限投影预算没有给出这项控制。将完整字符展开转回素数时，整除 q 的素数要作为非单位项单独计入；仓库的 sum_character_transfer 给出精确公式。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Goldbach/FrontierGrhMediumZones.lean#L8695
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Cuts/Task683c4164bdae18eeca65d66e.lean#L4083
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Goldbach/BinaryShiftExceptionUnion.lean#L3389
+
+13. Matomäki、Radziwiłł、Tao 的命题 3.4(i) 能单独控制小分母邻域。对任意预先固定的 C₀ 和 D，在 q≤(log n)^C₀ 处，从距既约 a/q 为 n⁻¹(log n)^B* 到 n^(−1/6−ε) 的整个环带，可将未经平滑的 Mangoldt 前缀的平方积分总和限制到 O(n/(log n)^D)。B* 足够大，依赖 C₀、D。推导时将前缀按二倍区间分开，区间上界至少 n/(log n)^C 的部分用命题 3.4(i) 和 L² 三角不等式，初始短前缀及素数幂差用全圆 Parseval。这是文献推论，尚未在 Lean 中实现。
+
+该文命题 3.4(ii) 给出一般中心、宽度 O(n^(−8/33−ε)) 的单窗对数节省。包条件能在相距约 n^(−1/10) 的许多位置同时成立：取 J≈(log₂ n)/2，m=⌊J/5⌋，每个奇 j 的 j/2^m 满足 K≥1−2m/J。以逐窗相加来控制整个区域时，任何预先固定的对数节省都无法补足幂次个窗口。固定次数的包矩也只采到多对数个二进位移，平均于所有短位移的素数对相关定理允许这些特殊位移落在例外集中。
+https://arxiv.org/pdf/1707.01315#page=35
+
+14. NearRootConductorAsymptotic.lean 已实编证明，第 12 项的积分对任意固定 ε>0 最终小于 ε n/L²，且对合规分母的子集一致。另一次本地检查从 Task683c4164bdae18eeca65d66e 原文逐行取出 PacketGaussBound 的完整证明，直接对锁定的 Mathlib 编译，再代入上述推论。这个组合的显式数学输入只剩下社区 GRH 扭曲素数区间定理的结论。Lean 报告的基础公理为 propext、Classical.choice、Quot.sound。这项检查仅覆盖低导子部分。
+
+15. 另一种有理弧划分兼容前人按分母的均方估计。设 U=⌊n^(2/5)⌋，取正整数 q≤Q≤U/L^D，只保留 |t−a/q|≤1/(q²L^B) 的点。选择整数高度 H_q=⌈n/(qL^B)⌉，使社区定理的半宽 H_q/(qn) 覆盖所需弧。求和得残差积分 O(L⁴(n(1+log Q)/L^B+Q))。在远弧上，本区域模型的积分另有 O((n/U)Σ_{q≤Q}q/φ(q))=O(n/L^D) 上界。固定 B>7、D>2 即可做到 o(n/L²)。其中半宽取整、调和和界及分母能量求和已在 FareyVariableWidth.lean 验过，带实际积分域的全链还有待组装。此结论针对满足指定逼近误差的点。二进共振条件本身是否给出这种好逼近，要独立论证。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Goldbach/FrontierSqrtModulusArcBand.lean#L2411
+
+16. 比较全余类方差时取 x=⌊n/(log n)^b⌋、Q=⌊√n⌋，b 足够大，才给 Qx log log n 量级。把这个全前缀估计用于本题仍须处理端点和导子投影归一化，以及二进掩码。
+
+17. 改用 Vaughan 分解能进一步指明实际缺口。仓库 UnconditionalMinorFiveSixths 已给出含 Möbius 与 Mangoldt 权的两项 Type I 上界。在近平方根标准弧上，取 U=V=⌊n^(11/40)⌋，将那两个上界代入后，两项绝对值之和最终至多 n^(14/25)，低于第 10 项最低振幅 n^0.565025。这个指数适配及截断取整已由 NearRootVaughanTypeI.lean 实编核验。初始项另有 V log V 上界。剩下的 Type II 项满足 d>U、m>V 且 dm≤n，只能推出两因子均落在 (n^0.275,n^0.725]。要取得目标结论，仍缺这些双线性和在实际二进频率集合上的能量估计。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Goldbach/UnconditionalMinorFiveSixths.lean#L3155
+
+18. NearRootPrimeDecomposition.lean 实际导入了已经编译的 DeepThreeQuartersExceptionalZeroCriterion。真实的全素数对数和减去加性模型与完整 Dirichlet 核的乘积后，精确等于低导子项、高导子项和非单位素数项。非单位项至多 log q。NearRootPrimeEnergy.lean 已将三项恒等式用于实际复数谱：对所有标准近根弧及全部单位分子，真实素数残差减去高导子项后的平方积分总和，至多为低导子积分的两倍加 4L²。因此第 14 项的可忽略预算转移到真实素数谱的这项差值。这个渐近转移已通过本地 Lean 4.36.0 编译。处在实际二进共振区域内的高导子积分仍待证明。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Goldbach/DeepThreeQuartersExceptionalZeroCriterion.lean#L5938
+
+组合检查 ActualPrimeFromTwistedIntervals 将实际三项分解、可忽略误差定理和原文 Gauss 上界合在同一 Lean 环境实编，唯一保留的解析前提是完整的 GRH 扭曲素数区间上界。导入不同模块时，主角色指示项有两种 Decidable 实例，按 χ=1 与否分情形即可对齐。
+
+19. 对高导子项，保留二进包沿乘二轨道的结构。设包长为 ℓ。对奇分母 q，模 q 的乘二阶数为 d，沿轨道有 |K(2^j a/q)−K(a/q)|≤2|j|_d/ℓ。取 R=⌊ℓ/50⌋≥1；若 ⌊d/2⌋≤R 则 M=1，否则 M=⌈d/R⌉。循环群 Z/d 上的概率权 w(j)=|Σ_{0≤k<M}exp(2πikj/d)|²/(dM) 在 |j|_d≤R 上有至少一半质量，因其尾和≤d/(2MR)。故可用较低阈值 0.45 的指示函数在乘二轨道上的加权平均乘 2 盖住原掩码；从标准弧回到中心的余弦误差对充分大的 n 小于 0.01。其乘法 Fourier 展开只保留在 2 上取值为 exp(2πih/d)、|h|_d<M 的角色比率，当 M=1 时只保留在 2 上取值为 1 的比率。偶分母 q=2^v q₀ 可先将包前移 v 步再降到奇部分 q₀，阈值损失至多 2v/ℓ。大 v 的分母可用分母稀疏性配合已有总均方另计。上述操作仅约束需要估计的角色比率；保留的非平凡比率在实际素数权下的相关和仍是解析缺口。
+
+CyclicFejerSupport.lean 已对任意非空频率集合 A⊂Z/d 验证，此有限 Fejér 权非负、总和为 1，第 h 个 Fourier 系数精确等于差为 h 的有序对数除以 |A|，因此在 A−A 以外为零。对连续 M 个频率使用这个公式即可得到上面的频带支撑。轨道主控、尾质量与偶分母的 CRT 转移目前为纸面推导。
+
+20. 指定残差带可直接从 Mangoldt 权转到真正素数权。PrimePowerBandTransfer.lean 实编证明，当 log n≥32 且 y≥n(1+log n)^4 时，对任意复模型 Z 及任意频率 t，如果 |Ψ_n(t)−Z|²>y/64，则 |Θ_n(t)−Z|²>y/256。这里 Ψ、Θ 均含端点 n。只需复用已验证的点态权差界并在同一模型下使用三角不等式，因此跨不同分母的峰集在这一步不产生额外弧重数。
+
+21. 在第 17 项的 Vaughan 分解中，改取 U=⌊n^(1/40)⌋、V=⌊n^(21/40)⌋。两项 Type I 的乘积截断仍满足 UV≤n^0.55，初始 Mangoldt 项连同这两项最终至多 n^0.56。在 Type II 中，d>U、m>V 且 dm≤n 蕴含 d≤n^0.475，故在近平方根分母弧上，J=⌊log₂(n)/100⌋ 满足 2^J d<q。NearRootVaughanTypeI.lean 核验了这些指数和取整运算。ShortFactorPhaseBins.lean 证明了短因子在模 q 为奇数时的正交公式。对 A⊂(M,2M]、2^J M<q 和 J≥1，单个频带加权后的角色平方和等于 φ(q)/J 乘以 A 中单位项的系数平方和。若把各频带分别估计后相加，仍需素数长因子与所选频带的关联。
+
+22. 对 Type II 中长因子 m 的真素数幂 p^j、j≥2，取 b=p^⌊j/2⌋。每个非零误差系数 C(k) 都有 b²|k 且 b³≥p^j>V。短系数满足 |Σ_{r|d,r>U}μ(r)|≤U，对 m|k 的 Mangoldt 权求和等于 log k，故 |C(k)|≤U log k，C(0)=0。取 B=U^7，则 B³≤V。平方倍数计数与精确的 Parseval 等式给出整圆误差平方积分 ≤n(1+log n)^3/U^5，对任意 ε>0 最终小于 ε n/(1+log n)^2。此处指数的主要节省为 n^(−1/8)。VaughanLongPrimeEnergy.lean、VaughanNativeLongCoeff.lean 均已通过 Lean 4.36.0 实编。后者将使用的系数与社区 Vaughan 恒等式中的真实 Dirichlet 卷积逐项对齐，包括 k=0。引用源码为 goldbach-proofs 的 UnconditionalMinorFiveSixths，原 Vaughan 小节也标注了 OpenAI math 的来源。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Goldbach/UnconditionalMinorFiveSixths.lean
+
+23. 即使每个频率所选的分母 q 不同，第 22 项的换权仍成立。对 F_g(t)=Σ_{k≤n,g|k} C(k)e(kt)，单位投影的模平方被同一连续函数 BΣ_{1≤g≤n}|F_g(t)|² 控制，其中 B 界住所有 1≤k≤n 的约数个数。由 Möbius 反演、Cauchy–Schwarz 和 Parseval，主控函数的积分 ≤B²Σ|C(k)|²。社区原有的约数估计给出 B=C₀ n^(1/64)，两次损失仍留有 3/32 的幂次余量。UniformLongPrimeReplacement.lean 的 eventually_uniform_typeII_prime_replacement 在真实 Lean 中同时量化所有 1≤q≤n，得到了第 22 项同样的任意 ε 预算。依赖报告仅列 propext、Classical.choice 与 Quot.sound。约数估计使用 racerace 在社区提交中的两个原始证明，单独在本地按窄导入复编。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Cuts/Taskaff37cc2582121318628cf4b.lean#L46
+
+24. 对与分母 q 不互素的指标，先用等距移位平均筛出 g|k，再对 g|q 作 Möbius 反演。平移 j/g 后约分使原分母 q 变为 q/gcd(a+jq/g,q)；这些 gcd 的平均 ≤τ(g)。NearRootNonunitVaughanTypeI.lean 已把真实两项 Type I 与上述移位连通，分别得到 16 或 8 乘以 (1+log(2n))²τ(q)[(n/q)τ(q)+R+q]，其中 R=U 或 UV。NearRootNonunitInputs.lean 对任何有限截断核验了非单位 Mangoldt 和至多 ω(q)log n。上游完整文件的原始编译记录显示，编译因可用内存不足中止。相关 Vaughan、相位与归一化 Type I 定理另以独立模块和窄导入编译通过。
+
+25. Droll 等人的四个二次幂方法给出了可逐项比较的双线性估计。对 Z 为短因子尺度、m 为窗口位数、a 为每位的大偏差指数，原文构造的非负三角多项式具有常数项 ρ(0)≪ℓ2^(−am) 与系数绝对值总和 ≪ℓ2^((1−a)m/2)。若 m≈s log₂ Z，按原文未加改进的两个上界得到幂次节省需要 sa>1 与 s(1−a)/2<1，且必须 m≤本题的 ℓ≈(log₂ n)/2。两个不等式要求 a>1/3。该文证书的 a=67/200 对应它的特定半空间集合和较长的序列。本题在 K>1/2 的全部区域上不能直接援用这个数值；第 10 项使用的每位指数约 0.2601 也达不到这条路线的要求。该文的工作为研究参考，未列为可导入的官方模块。
+https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/c4d6a49c122f7540282d9234887f505c7c3e7476/papers/two-primes-and-four-powers-of-two.tex#L457
+https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/c4d6a49c122f7540282d9234887f505c7c3e7476/papers/two-primes-and-four-powers-of-two.tex#L562
+
+26. 对仅按二进包和近根弧选点的做法，有一项定量限制。取相邻二进位相同的概率为 41/50 的平稳 Markov 链。十位截断与有理 Taylor 界给出真实余弦期望在 (0.509,0.531)，整数不等式给出每位二元熵大于 17/25。遍历定理与典型前缀计数随后给出许多完整二进区间，其上 1/2<K<0.56。每个区间按分母分层使用 Farey 间距，可在剔除小分母标准弧后保留定比例长度；指定定义中另外排除的四族弧也已逐一对照。因此这个不含素数振幅条件的几何集合有测度下界 ≫n^(−4/25)。这解释了为什么单靠覆盖该集合的正多项式，不能用第 25 项的 Schur 零频预算处理 Z≥n^0.1665 的部分。近根残差峰仍需与几何筛选联合估计。完整推导在 NearRootPacketDensity.txt；check_near_root_packet_density.py 的有理数与整数计算已经实际复跑。此项的遍历论与测度推导为纸面证明。
+
+27. 以 U=⌊n^(1/40)⌋ 为短截断的实际峰转移已经连成一条 Lean 定理。NearRootPrimeSpikeTransfer.lean 中，对任意 ε>0、所有充分大的 n 和 y≥n^1.13005，有一个与分母和分子选择无关的开集 B，满足 y·meas(B∩[0,1])≤ε n/(1+log n)²。在 B 以外，只要标准近根弧上的实际 |Ψ−μ(q)D_{n+1}/φ(q)|² 超过 y/64，同一点上仅保留与 q 互素的真实长素数 Type II 多项式，其模平方就超过 y/256。构造用到了实际 Vaughan 恒等式、非单位 Type II 确定性误差 ≤n^0.562（NearRootNonunitVaughanTypeII.lean）以及有理模型 ≤n^0.53（NearRootRationalModel.lean）。这里的模平方下界和例外集误差均已实编，仍要求对这些 Type II 峰本身的测度给出上界。
+
+
+28. 将真正的短截断直接取为 u=1，可以去掉第 27 项里所有短 Möbius 系数。此时短 Möbius 函数正好为卷积恒等元，从而 d>1 时长系数恒为 −1。V=⌊n^(21/40)⌋ 不变。每个 k≤n 的合规分解 k=dp、d≥2、p>V 为素数，至多有一个：两个不同的这种素因子之积会大于 n。这两个事实以及单位投影后系数的准确公式在 VaughanUnitLongPrimeCoeff.lean 通过 Lean 核验。
+
+允许自由选一个 1≤W≤n^(1/1000) 的整数。原标准近根弧中心为既约 a/q。任意 j/g 有理位移保留一个分母 s 的逆平方逼近，其中 r≤2gs、s≤2gr，r 是位移前的既约分母。FareySmallExtraShift.lean 与 TwoModulusUnitProjection.lean 把这个性质和前面的 q 整除平均连接起来，直接控制 k 与 qW 互素的 Type I 和。这里 q、W 可有公因子。NearRootCutoffOneVaughanError.lean 对原始 Vaughan 对象证明，全 Ψ 与上述筛选后的 u=1 长双线性 Mangoldt 和的误差最终至多 n^0.556。UniformSmallCutoffReplacement.lean 将第 23 项的统一连续包络推广至所有 1≤u≤⌊n^(1/40)⌋，特别是 u=1；对每一个 u，可在同一包络下任意选择正整数模数至 n。
+
+NearRootCompositePrimeSpike.lean 中的 eventually_nearRoot_composite_prime_spike 是已实编的组合结论。对任意 ε>0、所有充分大 n 和 y≥n^1.13005，存在一个开集 B，满足 y·meas(B∩[0,1])≤ε n/(1+log n)²。同一个 B 同时适用于每个 a、q 和每个 1≤W≤n^0.001。在 B 外，若 t 属于标准近根有理弧且真实 |Ψ_n(t)−μ(q)D_{n+1}(t−a/q)/φ(q)|²>y/64，则权重为 −log p 的合数频谱在 t 的模平方 >y/256。其系数仅在 k=dp≤n、d>1、p>V 素数、gcd(k,qW)=1 上非零。这是单向蕴含，适用于指定估计的中间高度。完整余弦筛选上仍要证明这些高峰的测度上界。终端定理依赖报告为标准三公理；所有验证均在私人工作区本地完成。
+
+29. 上一项可推广到只筛 gcd(d,W)=1 的版本。同一个 B 同时适用于 Q=qW 与 Q=W。W=1 时，合数频谱只依赖 n 和频率 t，所有标准弧都使用同一个多项式。准确的多项式为 −Σ_{2≤d≤n, gcd(d,Q)=1} Σ_{n^(21/40)<p≤n/d, p 素数} (log p) exp(2πidpt)。这是 NearRootCompositePrimeSpectrum.lean 中 compositePrimeSpectrum_eq_nested 的已编译恒等式。因为 Q≤n^0.501<p，可从互素条件中去掉 p。真实 unfiltered Ψ 对任一版本的确定性误差 ≤n^0.556，另有第 23、28 项同一个积分可忽略的平方误差包络。
+
+30. CompositeOffDiagonalCriterion.lean 已在同一 Lean 环境真实导入上述峰转移、精确的频谱展开和改进的二进包测度界。设 D 是 [0,1] 内的可测残差带，每个点至少有一个标准近根有理逼近，且对应原谱残差平方大于 y/64，y≥n^1.13005。可任选固定 1≤W≤n^0.001，以及包含 D、又包含于半高余弦集合的可测 H⊆[0,1]。记 c(k) 为仅筛 W 的第 29 项真实系数，ĥ(s)=∫_H exp(−2πist)dt。若有带符号的单侧估计
+
+  Σ_{k,l≤n, k≠l} Re(c(k) conj(c(l)) ĥ(l−k)) ≤ n/[3276800000 (1+log n)²]，
+
+则已编译定理 eventually_composite_offDiagonal_suffices 给出 y·meas(D)≤ n/[6400000 (1+log n)²]。不同 k 对应的相位必须保留。对角恒等于 meas(H)Σ|c(k)|²；后一个和不超过 (n+1)(log n)²。取 ImprovedPacketTail.strip_for_subset 的 j=0，已经无条件支付了对角项。H 可以选成只由几何条件决定的集合，也可取 D 本身。上述有符号和的单侧上界尚待证明；条件定理该估计未证明完整的目标命题。
+
+31. 按唯一的大素因子 p 分块，记 T_p(t)=Σ_{p|k, 0<k≤n}c(k)e(kt)。LongPrimeBlocks.lean 核验了原合数谱等于这些块之和，各块周期为 1/p，全周期平方积分之和恰等于 Σ|c(k)|²。对全部半高包或任意子集 H，SharpLongPrimeBlockEnergy.lean 证明 Σ_p ∫_H |T_p|² ≤ n^(−3/25)Σ|c(k)|²。做法是以 p 等分单位区间，每个与半高包相交的格子都落在原始余弦和阈值减一的集合内。每格承载同样的单块积分。阈值松弛的指数矩估计直接沿用第 10 项的传递界。此前还用前人 e09c 的三角多项式根数界核验了至多 1+2·2^(ℓ+1) 个区间的分解，给出较弱的 n^(−1/50) 界。原始边界计数来源见下。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Cuts/Taske09c851025b79efb44eed763.lean
+
+若大素因子配对图的最大入度、出度都 ≤n^(11/100)，逐边使用 2|uv|≤|u|²+|v|²，可将逐项取绝对值的相关积分总和压到 o(n/(1+log n)²)。因此允许删去同素因子的全部项，也允许删去全部 |p−r|≤⌊n^(11/100)/3⌋ 的块对。SeparatedPrimeCorrelation.lean 的最终尺度在 .packet-cell-build 中实编。
+
+32. 对产品频率 k=dp 作另一种分块。取 J=⌊12ℓ/25⌋、R=2^J，最终 n^.23≤R≤n^.24。写 k=bR+s，0≤s<R，去掉单位模载波 e(bRt) 后每块的带宽至多 R。任意长度 1/R 的二进时间格上，半高包的相对测度至多 exp(−ℓ/5000)。其证明将前 J 个余弦以 J 为上界，把尾项换元到完整周期，再以四分之一周期平移的配对和 cosh(x)≤exp(x²/2) 估计指数矩。对基带多项式 P，PolynomialEnergyVariation.lean 以解析导数和精确 Parseval 给出 ∫₀¹|(|P|²)′|≤4πRΣ|c|²。对每格用全变差控制振荡，按局部测度上界积分即可。这避免了对去掉单位相位后的两个不同频带直接估计交叉项。ProductBandCorrelation.lean 对实际半高包的任意可测子集核验了每块、以及所有块加总的平方能量 ≤ n^(−1/10000) 乘对应系数平方和。原频带编号距离至多 1 的有向相关项，其逐个块对的实部绝对值总和为 o(n/(1+log n)²)。
+
+33. 第 29 项允许自由选 W。令 z=⌊log₂(n)/2000⌋、W 为所有至多 z 的素数的积。Mathlib 的 primorial_le_four_pow 给出 W≤n^.001。若合规因子对 k=dp≤n 的权重非零，则 d 的最小素因子大于 z，p≤n/(z+1)；若 n<(z²+1)p，则 d 自身也是素数。PrimorialCompositeSpectrum.lean 已核验这两个断言。另核对 Li–Liu 第 6.1 引理的具体指数：直接以素数和点态界 n^(19/24+o(1)) 乘以几何集合测度来控制平方积分，需要几何衰减指数大于 7/12。本题第 26 项的几何下界不允许这样处理整个集合，必须用素数的实际振幅或其与频率的相关。论文使用的序列长度与异常集也不同。
+https://arxiv.org/abs/2608.14777
+https://arxiv.org/html/2610.15784v1#S6
+
+34. 第 31、32 项的两种剔除现在可以同时使用。对每个 p 和频带 b 取它们的交集多项式 T_{p,b}。SieveBandIntersections.lean 核验了分别沿两个方向求和返回原素数块与原频带，每个交集保留 1/p 周期，全周期能量总和仍是 Σ|c(k)|²。双近图的度数至多为素数图度数的三倍，因此交集项在取块对绝对值后仍为 o(n/(1+log n)²)。ProductBlockCorrelationBudget.lean 核验了容斥恒等式，保留双远项的符号。记 F(n,W,H) 为所有交集块相关中 p、r 相距超过 ⌊n^.11/3⌋ 且两频带编号相差至少 2 的和。对半高包在 (0,1] 中的任意可测子集 H，有
+
+  ∫_H |C_W(t)|² dt ≤ ε n/(1+log n)² + F(n,W,H)
+
+对每个 ε>0 最终成立，W 任意。每个留下的实际乘积频率差严格超过 R≥n^.23。DoublySeparatedPrimeSpectrum.lean 的 eventually_distantPrimeBandCorrelation_suffices 把这项估计进一步与真实 Mangoldt 残差高度、近根有理弧和第 30 项预算接通：若 F≤n/[6553600000 (1+log n)²]，即得到该中间带 y·meas(D)≤n/[6400000 (1+log n)²]。这一单侧 F 估计仍未证明。两个末端定理在 .packet-cell-build 中实际编译退出 0，仅标准三公理。
+
+35. 近根弧掩码的另一条思路已有起点。MinorArcNotchMask.lean 以归一化 Fejér 核 f_M(x) 构造 G(t)=∏_{1≤r≤Q}(1−f_M(rt))。0≤G≤1，并且在分母不超过 Q 的全部有理中心上 G=0。若 t 有逆平方精度的既约 a/q 逼近且 q≥2Q，则 G(t)≥1−Q(q/M)²。这些是不依赖素数统计的精确 Lean 定理。频率半宽最多 (M−1)Q(Q+1)/2 是从乘积展开得到的纸面推论。对有正宽度的要排除的弧仍须估计其边缘；消去中心本身不足以推出双远相关上界。
+
+36. 本题相关包含不同短因子 d,d′，实际位移为 dp−d′r。普通素数位移平均不给出所有此类物理窗和所需权重的联合估计。
+
+37. 一个任意位置的窄位移窗可以逐项取绝对值处理。对半高包的可测子集 H、m=ℓ、R₀=2^⌊7m/25⌋ 及任意 S⊆[a,a+R₀)∩ℤ，有 Σ_{h∈S}|1̂_H(h)| ≤ 2n^(−1/2000)。用包的四分之一周期指数矩证明该尺度每格密度 ≤exp(−121m/5000)，结合全局测度 ≤4n^(−1/8)。频率平移只改变单位模因子，把局部频带能量界取对偶，再在整数位移窗内用 Cauchy–Schwarz。每个 h 上的系数积绝对值之和不超过 Σ|c|²。因此在任意一个上述窗口中，即便取出任意子集，真正合数系数相关的逐项绝对值总和仍为 o(n/(1+log n)²)，并且对窗口中心和 W 一致。MaskWindowAbsoluteMass.lean、ShortMaskLagBudget.lean 均已实编，终端报告仅标准三公理。这解决了单窗口问题。将全体可能位移分窗再机械累加，会引入随 n 增长的窗口数，现有单窗界尚不能支付该损失。
+
+38. 对 (0,1] 中实际半高包的可测子集 H，取 M=⌊n^(51/100)⌋+1。用贴近 H 的均匀格点 J 构造 w(t)=Σ_{j∈J}(|Σ_{k<M} e(k(t−j/M))/M|²)^64。格点由 H 统一选取。Lean 已证明 0≤w≤1，w 在 H 上至少为 4^−64，均值至多 2 n^−.12，且当 |h|>64(M−1) 时其 Fourier 矩精确为零。将第 34 项的素因子与频带的同时分解用于 w，可以保留符号，并去掉支撑之外的所有位移。FejerMiddleLagCriterion.lean 与 FejerMiddleLagRange.lean 给出的剩余实际位移满足 n^.23<|k−l|≤n^.52，同时 |p−r|>⌊n^.11/3⌋。所需的双远项上界仍待证明。
+
+39. 小分母模型现在可以按带符号的整段和处理。H 中每一点有第 27 项的近根既约逼近时，对于 1≤q≤n^.002，w 在所有 b/q 周围半径 1/(4q√n) 的弧上最终至多 n^−.5。有限傅里叶反演使 Σ_h ŵ(h) e(−hx) 精确等于 w(x)。对经典截断奇异级数 S_Q(h)=Σ_{q≤Q}(μ(q)/φ(q))² Σ_{0≤a<q,(a,q)=1}e(−ha/q)，保留重叠长度 n−|h| 后整段模型的权和仍为 o(n/(1+log n)²)，其中 Q≤n^.002。若 2Q≤n^.002，分别只取偶位移、只取奇位移时均有该预算。FejerSmallCenterModel.lean、FejerParityCenterModel.lean 已实编。FejerMangoldtCenterMass.lean 还证明真实系数总绝对质量 ≤(1+log Q)²，适用于所有 Q。
+
+40. 可直接使用通常的实际移位和 A_n(h)。对 h≥0，它是 Σ_{k+h≤n} Λ(k+h)Λ(k)，并满足 A_n(−h)=A_n(h)。FejerMangoldtShifts.lean 实编验证 ∫w|Ψ_n|²=Re Σ_{|h|≤64(M−1)} ŵ(h) A_n(h)。FejerMangoldtModelCriterion.lean 将中层实际峰集合 D 的 y·meas(D) 接到同一网格的实际相关与三角模型之差；任意给定的对数预算均可吸收模型，适用于 Q≤n^.002。FejerShiftMeanSquare.lean 证明 Σ_h |ŵ(h)|²≤∫w，因此权误差的平方至多 (∫w) Σ_h |A_n(h)−(n−|h|)S_Q(h)|²。依据 ∫w≤2n^−.12，一个足够的平方和尺度是 o(n^2.12/(1+log n)^4)。论文中对几乎所有位移的对数平均节省，单独代入这个不带权的充分条件，仍不足以给出该幂次界。所需结论允许利用 ŵ 的相位继续抵消。
+https://arxiv.org/abs/1707.01315
+
+41. 对合数谱系数的另一种同项分解：固定短因子 d，将所有长素因子 p 合为一块。对 d≥n^.26，CofactorFejerGrid.lean 证明每个平移的 d 等分格上的权 w 平均最终至多 n^(−1/80000)（在有效支撑内 d≤n^.475）。CofactorFejerBlock.lean 把这个界用于真实的 d 周期块。对固定 0<Q≤⌊n^.525⌋、与 Q 互素的这些 d 的任一子集，各块自身的加权能量总和最终至多任意 ε n/(1+log n)²。这里计的是同一个 d 的平方能量，不含不同短因子的交叉项。
+
+42. 这一归约可直接用真正的奇素数。对 h≥0，Aᵖ_n(h)=Σ_{p,p+h≤n且均为奇素数} log(p)log(p+h)；Aᵖ_n(−h)=Aᵖ_n(h)，奇位移的相关精确为零。高次素数幂与 2 从真实近根峰中移除后仍保留 y/256 的阈值；零位移乘 ŵ(0) 的总费用为 o(n/(1+log n)²)。OddPrimeEvenCriterion.lean 直接把中层峰集用同一网格的非零偶位移误差控制，适用 2Q≤n^.002。任意集合 S（|h|≤n，#S≤3 n^.11）上可将真实相关与模型之差逐项取模，权和仍为 o(n/(1+log n)²)，此处只需 Q≤n。OddPrimeSparseCriterion.lean 因而可以去掉包括 |h|≤n^.11 在内的全部短位移。剩余的普通奇素数对相关没有已证的总预算。
+
+43. 分母上限已有新的突破。对每个平方自由 q≥n^.002，FejerSquarefreeGrid.lean 给出 (Σ_{a<q}w(a/q))/q≤n^(−1/512000)，分母没有上限。把二进余弦和分成 512 段，其中至少一段越过短段阈值，然后对完整的 q 格应用乘二置换与指数矩；偶平方自由分母只需降到 q/2。移位 a/q+1/2 的同类预算多一个因子 2。权重无须在每个大分母中心都小。FejerCenterAverageBudget.lean 用各分母的平均而非最大值合计，再用第 39 项的总系数质量支付 n−|h| 的边缘项。对任意固定实数 A 和 ε>0，对同一实际近根覆盖、全部整数 Q≤n^A，完整三角模型的有符号权和的复数范数最终 ≤ε n/(1+log n)²。FejerLargeDenominatorQuadrature.lean 还证明 q>64(M−1) 时每个平移完整有理网格的平均严格等于 ∫w。上述陈述均已实编，仅标准三公理。
+
+44. 用经典移位的同一个平滑权进一步去掉短位移。令 R=packetBandRadius n、r=⌊R/2⌋、τ_r(h)=max(0,r−|h|)/r、P_r=2τ_{2r}−τ_r。两个乘积频率同时落在所有长度 r 滑窗中的次数恰是 max(0,r−|h|)，每个频率的重数恰为 r。结合频带局部能量估计，真实奇素数的平顶项绝对值为 o(n/(1+log n)²)。将归一化 Dirichlet 和放入同一滑窗恒等式，得到 (n−|h|)S_Q(h) 的平顶项也有相同预算，并保留任意固定多项式分母上限及偶位移筛选。SlidingFejerLagWindow.lean、FejerTaperedModelBudget.lean、TaperedPrimePairCriterion.lean 已实编。剩余项带有 0≤1−P_r(h)≤1，只依赖 h，不会重新对素数对的起点施加分块条件。
+
+45. 完全去掉分母截断。对 h≠0，S_Q(h) 收敛。FejerMangoldtCorrelationTail.lean 与 FejerMangoldtCorrelationLimit.lean 证明 1≤Q₁≤Q₂ 时 |S_Q₂(h)−S_Q₁(h)|≤C |h| Q₁^(−49/50)；若 Q₁=n、|h|≤n^.52，取 Q₂→∞ 仍有 C n^(−23/50) 的一致上界。证明复用了已验证社区文件 RamanujanCoprimeMoebius 的互素 Ramanujan 和公式，在私有文件 RamanujanCoprimeEvaluation.lean 中标明原始提交与 SHA-256 并重核。对全部保留位移求和后，包括边缘因子 n−|h|，这项误差仍可吸收：可能位移数至多 3n^.52，每个 |ŵ(h)|≤2n^−.12，所以总费用 O(n^.94)。相关终端为 FejerModelPerturbation.lean 与 LimitingPrimePairCriterion.lean，只依赖标准三公理。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9ae12fc7a47344fb80d8a21acf281fac0e98ec55/lean/Conjectures/Goldbach/RamanujanCoprimeMoebius.lean
+
+46. 现在剩余的一个充分估计是普通奇素数对误差的带符号有限和。设 S∞(h) 为上述 Ramanujan 截断的实际极限、Aᵖ_n(h) 如第 42 项、E(h)=Aᵖ_n(h)−(n−|h|)S∞(h)。只需对当前 D 所选的网格 J 控制 Σ_h(1−P_r(h)) Re(ŵ(h)E(h))。只取偶数 h，实际范围 n^.23/3<|h|≤n^.52。对每个 ε>0，已证 4^−64 y·meas(D)≤256(ε n/(1+log n)²+上述和)。这项精确推论不包含假设的 Hardy–Littlewood 对相关渐近式；其中未知量是带符号误差和的单侧上界。前人文章的起点区间、端点和平均方式还需核对。Matomäki–Radziwiłł–Tao 的长移位范围及 Grogan 预印本的短移位平均都不能单凭其对数节省直接推得这一权和小。
+https://arxiv.org/abs/1707.01315
+https://github.com/jconorgrogan/prime-minor-arcs-2-15/blob/main/paper/prime-pairs-pnt-threshold.tex#L95-L155
+
+47. 充分条件的量级也已用 Lean 核实。MediumPrimePairErrorSquare.lean 定义 U(n)=Σ_{h∈mediumEvenPrimeShifts(n)} |E(h)|²。对真正选定的 J，带符号和的平方≤2n^(−3/25)U(n)。若 U(n)≤(η²/2)n^(53/25)/(1+log n)^4，则带符号和的绝对值≤η n/(1+log n)²。这个均方估计尚未证明，原归约只需单侧带权估计。对照 Grogan 公式 (1.2) 时，即使暂先匹配截断和局部主项，以 H≈n^.51 时的 H n²/(log n)^A 代入，仍与 n^2.12 有正幂次差距。对数节省的幂 A 固定时不能消去这项损失。
+
+48. 有了奇异级数的 Euler 乘积等式。FejerMangoldtEulerProduct.lean 实编证明，对每个非零整数 h，所有素数上的无条件乘积收敛到第 45 项的 S∞(h)。若 p|h，局部因子为 1+1/(p−1)；若 p∤h，为 1−1/(p−1)²。PositiveLimitingPrimePairError.lean 验证奇异级数在 h→−h 与复共轭下不变。取正位移改写后，双侧式精确等于正偶数位移之和的两倍。
+
+49. 将第 46 项的真实计数改为文献使用的 R_n(u)=Σ_{1≤k≤n}Λ(k)Λ(k+u)。对 1≤n、0≤u≤n，真正的奇素数对计数与 R_n(u) 之差的绝对值 ≤(6√n+u)log²(2n)，见 RectangularMangoldtShift.lean。在保留的 u=|h|≤n^.52 上，重叠主项 (n−|h|)S∞(h) 也可改为 n S∞(h)。RectangularPairCorrection.lean 证明两项替换共计的逐位移误差最终 ≤9n^.54；FejerCountPerturbation.lean 将它对同一所选网格的费用压至任意 ε n/(1+log n)²。RectangularPrimePairCriterion.lean 已接到实际峰集：对任意 ε>0，4^−64 y·meas(D)≤256(ε n/(1+log n)²+Σ_h (1−P_r(h))Re[ŵ(h)(R_n(|h|)−n S∞(h))])。这些文件实编通过，终端公理检查仅列标准三项。
+
+50. 为对照文献的尖截区间，RectangularDyadicPrefix.lean 实编核实 (X_j,2X_j] 的有限精确分解，其中 X_j=n/2^(j+1) 为实数。各切片的主项正是 X_j S∞(h)，余项的主项用同一个实数边界。可取共同深度 J，使剩余实数边界 n/2^J 位于 (n^.55/2,n^.55]；对所有 h≤n，删去该短区间的实际计数误差至多 n^.58。此处最后一项的幂次界只包含计数，不自动包含该段主项。Matomäki–Radziwiłł–Tao 定理 1.3(i) 与 Grogan 原稿定理 1.1、公式 (1.2) 的窗口长度及归一化已核对。即使选择合适的二进切片使短移位范围符合，现有逐窗均方在 H≈n^.51 的对数节省仍不足以代入第 47 项。Grogan 原稿所列 Lean 入口针对单弧能量定理。
+https://arxiv.org/html/1707.01315
+https://github.com/jconorgrogan/prime-minor-arcs-2-15/blob/c30103f7303c13ce6de54926f26a55cf0e30436c/paper/prime-pairs-pnt-threshold.tex#L95-L156
+
+51. 格点选取的信息可以显式保留。CenteredFejerCoefficients.lean 已实编：ŵ(h)=g_M(h)Σ_{j∈J}e(hj/M)，其中 g_M≥0、总和为 1、逐项至多 1/M、总变差至多 2/M。基三角形自身的总变差恰为 2/M。Abel 分部求和说明，对于任一有限整数区间，若格点 j 上所有扭曲前缀的范数至多 K_j，则该区间完整权和的范数至多 (3/M)Σ_{j∈J}K_j。普通全格正交加 Cauchy–Schwarz 给出的格点占比节省约 n^−.06，仍需在本题实际选取的格点上证明更强的算术抵消。
+
+52. 对固定网格 J，RectangularPairGridPrefix.lean 将实际带符号矩形误差的绝对值控制在 (12/M)Σ_{j∈J}K_j，其中 K_j 只需控制正偶位移的未加权扭曲前缀。FejerMomentAbsoluteMass.lean 用有限支撑与 Parseval 给出总绝对 Fourier 质量至多 17 n^(39/200)，故 O(n^γ) 的逐位移扰动对任何 γ<161/200 均可支付。这两项都是 Lean 实编结果。
+
+53. 写 L=1+log n。PrimePrefixSpectralBudget.lean、RectangularPrefixSpectralBudget.lean 与 LogPrefixNormalization.lean 保留同一网格上高通相关的符号，素数前缀的谱费用由两倍奇素数对角能量控制。完整误差乘以 1−X/n 后，奇异级数在前缀与终段归一化中精确抵消。LogCutoffPeakMass.lean 实编将第 49 项的峰测度归约到 X 以上的真实 (X_j,2X_j] 切片带权误差，可取 n/(3L^6)≤X≤n/L^6，切片数小于 1+6log L/log 2，外常数为 512。切片和的单侧上界仍待证明。
+
+54. 对任意固定 A、B，DyadicShortPeriodCount.lean 证明，分母 q≤X 中奇数部分 r 满足 ord_r(2)≤(1+log X)^A 的个数最终至多 3X/(1+log X)^B。取 X 近于 √n，结合社区逐分母平方积分界和完整整数模型的 Parseval 界，DyadicShortPeriodBudget.txt 给出这些标准近根弧上截断素数谱总能量为 O(n/L³) 的纸面推导。Lean 已验证计数，解析拼接的证明状态见该笔记。
+
+55. NearRootCrossDenominatorModel.lean、CrossDenominatorPrimePeak.lean 和 ReducedPrimeCellMass.lean 已实编。中层峰集 D 上每个真正素数谱，在减掉任一分母 1≤q≤√n 的有理模型后，平方幅度仍超过 y/1024。若某个步长 d≤√n 给出 |dt−z|≤1/(8H)，相应可测子集的 y 倍测度至多为 1024 倍约分后各窗口的真实残差平方积分之和。ReducedStepArcBudget.lean 与 ReducedOfficialRadius.lean 处理了约分、自然数高度的上取整、分母总费用和官方弧半径的全部条件。ReducedPrimeOfficialComparison.txt 逐项核对了官方正相位、k=0 和 k=n 的端点，q=1 的两个分子至多额外引入因子 2。长二进制词重复会提供这样的步长；几何条件本身不能保证每个剩余峰都具有该重复。该障碍的概率构造不带素数振幅条件，见 NearRootDyadicStepVariance.txt。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a4b7a9c970f9e74661f8690f8da99e9a6ac116bb/lean/Conjectures/Goldbach/FrontierSqrtModulusArcBand.lean#L2411
+https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/c4d6a49c122f7540282d9234887f505c7c3e7476/papers/two-primes-and-four-powers-of-two.tex#L274-L302
+
+56. 逐分母输入已在 Dirichlet GRH 这一显式前提下接通 Lean。上游 FrontierGrhMediumZones.lean 有独立编译记录。ReducedPrimeEnergyTransport.lean 直接使用其 shifted_error_eq、arc_integral 和 sum_numerators_le_real，完成整段窗口的真素数残差平移与 ZMod 分子求和。SpectrumUnderGRH.lean 跟踪官方 FrontierSqrtModulusArcBand.lean 从 Q2 到 per_denominator_energy_l2 的原始证明，独立命名并显式传入 Goldbach.GRH。DyadicRemainderUnderGRH.lean 将其接到实际 D 的分解。对任意 ε>0 且充分大的 n，满足第 55 项的可测 D 有 y·meas(D)≤ε n/L²+y·meas(D∖R)，其中 R 是实际倍频步长回返弧并集。三个模块均在 Lean 4.36.0 实编，公理输出仅标准三项。上游源码以受支持的 Main 导出 GRH；这里的私有检查将 GRH 保留为显式参数。Frozen 命题尚未因该分解而完成。
+
+57. LongOrderNoReturnBudget.txt 给出同时删除上述回返和所有短阶标准近根逼近后的几何下界，纸面量级为 n^(−4/25)，未加素数振幅条件。对应的重叠二进词最多有六个后词候选，OverlappingDyadicWordCount.lean 已实编。HalfPacketTransferOptimum.txt 与精确分数程序 check_half_packet_optimum.py 单独核对半高包倾斜转移法的余量。所得底数区间 (0.835020064,0.835020067) 仅能将可付的 n 指数推到约 0.13005861，不能覆盖其上的一般实际峰。该更精细的转移、凸性与概率推导目前为纸面数学和有理数计算，未经 Lean 核验。尚需约束真正素数权如何分布在不回返的倍频序列上；纯几何分离或对任意复素数系数统一的大筛界无法据现有方法给出所需的对数节省。
+
+58.  DyadicDivisibleShiftBudget.lean（SHA-256 3198f5bed54832709fe22ec22e887346aefc3e0d48b3b3e877e7c5e9d5bb006c）与 FejerOuterShell.lean（SHA-256 524969b78dbea0f92aa421acf61efc0f7a69ff2f2447a821fdc36477377567c2）已独立复编。CooperativeSeparatedPrimePair.lean 把第一个定理与 DyadicRemainderUnderGRH.lean 接合，使用同一组实际峰见证。进一步，SeparatedFejerGrid.lean 证明从非回返点移至其相邻网格点 j/M 后，所有被跟踪的倍频差 d 和一切整数 b 仍有 |dj−bM|>M/(16H)。关键是 d≤√n、网格 M>n^.51 与 H=O((1+log n)^10)，由此 16Hd≤M 最终一致成立。现在只需在实际峰选出的、通过这一整数判据的网格上，控制去掉指定大二进模数整除位移后的带符号素数对误差。联合引理和网格分离引理均已在 Lean 4.36.0 编译，仅标准三项公理；联合引理显式传入显式 Dirichlet GRH。
+
+59. 近根分母 q 上的选中分子密度也可作独立估计。NearRootNumeratorDensity.lean 实编证明，在共同位移 β 内，半高包中实际选中分子数至多 4n^.39，q≥√n/L^8 时相对 φ(q) 的比例至多 n^(−2/25)。按单位分子均值中心化后，按 gcd(p−p′,q) 分类的对称主项贡献为零。仍需估计真实素数对 p−p′ 的各剩余类相对同轨均值的带符号差。只用素数对小素数平移的零和关系，无法推出该差的对数节省。
+
+
+60. 在原始真素数误差系数上消除逐分母均方界的半径下限。ShortPrimeResidueArcEnergy.lean 由官方 GRH 扭曲素数前缀估计和有限维二范数 Abel 求和得任意 0≤r≤1/n 的均方上界 C r q n L⁴。AllRadiusPrimeResidueEnergy.lean 将它和第 56 项宽弧结果拼接，得到对所有真实 0≤r≤1/48、2≤n、1≤q≤n 的同一上界，无上取整余项。Lean 实编通过，公理仅标准三项，GRH 为显式前提。的“晚二进步长与带权误差审计.md”还给出 q>√n 的模型补充估计；CrossDenominatorPrimePeakToN.lean 已将该观察形式化并接入 q≤√n 的已证分支。现在所有 1≤q≤n 都保留 y/1024 的真素数峰值不等式。
+
+61. DyadicPrimeEnergyProjection.lean 把真素数截断谱的平方沿 2^(j+1) 个平移取条件平均。这恰好留下能被 2^(j+1) 整除的频差。半高包在每行选中的比例可由 exp(j θ²/2−θ(j−k/2)) 控制。Lean 已证实该估计对实际截断素数谱在任意可测半高子集的投影能量成立。按 DyadicPrimeEnergyProjection.txt 的纸面选参，在 j 略高于 k/2 时，全投影预算为 O(n/L⁵)。剩余低阶交叉项涉及孪生二进剩余类中真正的素数。新核对的社区 Task83b0918ec06adfbe3b67046d 的 uniform_of_grh（第 1660 行）对所有 q≤√n/(log n)^48 和 q 的既约分子给出进级小弧点态上界。用到孪生类时载波相同，逐类上界仍有正幂损失，不能取代所需的带符号平均。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/8cbabb42f23fa945e0fd21034e379993741a1cca/lean/Conjectures/Cuts/Task83b0918ec06adfbe3b67046d.lean#L1552
+
+
+62. 两个方向的结果又给出覆盖所有 q≤n 的薄有理弧预算。提出大分母模型补充界，在 CrossDenominatorPrimePeakToN.lean 形式化，并同 AllRadiusPrimeResidueEnergy.lean 接到 ThinFareyPeakBudget.lean。对任意可测的近根峰子集 E，若每个 t∈E 有既约 0≤a≤q≤n、q≥1 且 |t−a/q|≤1/(q²L^8)，则 y·meas(E)≤ε n/L² 对任意 ε>0 最终成立。先对全部分子用真实锐截素数残差，在 q≤n 上合计 1/q，定量费用为 O(n/L³)。最终定理在 Dirichlet GRH 下实编通过，仅标准三项公理。其余点满足所有这些有理逼近的互补条件，仍须利用真正的素数振幅。
+
+63. Matomäki、Radziwiłł、Tao 的 Theorem 1.3(i) 给出 von Mangoldt 二点相关在长度 H 的位移窗口内的平均估计。只要 X^(8/33+η)≤H≤X^(1−η)，任意固定 A 都可获得任意对数次幂的平均节省。这里的窗口包括 H≈X^0.51。若仅按逐项绝对值使用这类长度 H、总误差量级 HX/log^A X 的估计，再乘 Fejér 权平均给出的系数上界 O(X^-0.12)，在 H≈X^0.51 时尺度仍为 X^1.39/log^A X。此直接估计没有达到所需的 o(X)。这个比较针对上界形式，未把其倍区间 Mangoldt 和与本题锐截断的双端素数和当成相同公式。实际核的符号和系数在不同位移间的分布仍有使用空间。
+https://arxiv.org/pdf/1707.01315#page=8

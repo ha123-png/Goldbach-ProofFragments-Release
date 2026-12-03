@@ -1,0 +1,93 @@
+{
+  "window": [
+    717161916518,
+    717164926069
+  ],
+  "center_exact": [
+    717162635263,
+    27313039356
+  ],
+  "beta": "957/500",
+  "length": 3009552,
+  "extends_left": 718745,
+  "extends_right": 2290806,
+  "prime_increment_scaled": {
+    "denominator": 200560490130,
+    "slope_numerator": 30656102400,
+    "error_numerator": 76858041073152
+  },
+  "left_budget": {
+    "left": 717161916518,
+    "right": 717162635263,
+    "sqrt_lower": 846854,
+    "log_upper_scaled": 27298568488910697,
+    "K": 137242,
+    "rational_budget_margin": "4170002135061163/500000000000000"
+  },
+  "left_initial_segments": [
+    {
+      "interval": [
+        717161916518,
+        717161916525
+      ],
+      "integer_loss": 110244,
+      "count_lower": 27312929112,
+      "li_upper": 27313066354,
+      "count_margin": 0
+    },
+    {
+      "interval": [
+        717161916526,
+        717161916530
+      ],
+      "integer_loss": 110243,
+      "count_lower": 27312929113,
+      "li_upper": 27313066355,
+      "count_margin": 0
+    }
+  ],
+  "left_affine": {
+    "interval": [
+      717161916531,
+      717162635263
+    ],
+    "li_upper_at_left": 27313066355,
+    "log_lower_at_left_scaled": 27298567466921899,
+    "slope": "1/27",
+    "margin_at_left": "1713695273/33426748355",
+    "budget": {
+      "left": 717161916531,
+      "right": 717162635263,
+      "sqrt_lower": 846854,
+      "log_upper_scaled": 27298568488910697,
+      "K": 137242,
+      "rational_budget_margin": "4170021401061163/500000000000000"
+    }
+  },
+  "right_monotone": {
+    "interval": [
+      717162635264,
+      717164926069
+    ],
+    "li_upper_at_right": 27313176598,
+    "count_margin": 0,
+    "budget": {
+      "left": 717162635263,
+      "right": 717164926069,
+      "sqrt_lower": 846854,
+      "log_upper_scaled": 27298571683168499,
+      "K": 137242,
+      "rational_budget_margin": "5015989060430121/500000000000000"
+    }
+  },
+  "adjacent_failed_tests": {
+    "left": [
+      717161916517,
+      "-1"
+    ],
+    "right": [
+      717164926070,
+      -1
+    ]
+  }
+}

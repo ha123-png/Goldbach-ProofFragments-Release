@@ -1,0 +1,162 @@
+{
+  "benchmark_packed": [
+    {
+      "lanes": "32",
+      "active_bits": "4096",
+      "lower_misses": "2",
+      "seconds": "2.507",
+      "kernel_exit": "0"
+    },
+    {
+      "lanes": "256",
+      "active_bits": "32768",
+      "lower_misses": "2",
+      "seconds": "2.954",
+      "kernel_exit": "0"
+    },
+    {
+      "lanes": "2048",
+      "active_bits": "262144",
+      "lower_misses": "2",
+      "seconds": "8.990",
+      "kernel_exit": "0"
+    }
+  ],
+  "benchmark_update": [
+    {
+      "endpoint": "717162635263",
+      "prime": "7",
+      "initial_endpoints": "16384",
+      "last_slot": "4477",
+      "preparation_seconds": "0.123"
+    },
+    {
+      "updates": "16",
+      "lanes": "32",
+      "mode": "enclosure",
+      "rounded_equal_exact": "16",
+      "seconds": "1.726",
+      "peak_rss_bytes": "452128768",
+      "peak_commit_bytes": "990728192",
+      "source_bytes": "5166",
+      "kernel_exit": "0"
+    },
+    {
+      "updates": "128",
+      "lanes": "256",
+      "mode": "enclosure",
+      "rounded_equal_exact": "126",
+      "seconds": "1.877",
+      "peak_rss_bytes": "453410816",
+      "peak_commit_bytes": "992403456",
+      "source_bytes": "41006",
+      "kernel_exit": "0"
+    },
+    {
+      "updates": "1024",
+      "lanes": "2048",
+      "mode": "enclosure",
+      "rounded_equal_exact": "999",
+      "seconds": "11.106",
+      "peak_rss_bytes": "459792384",
+      "peak_commit_bytes": "1008295936",
+      "source_bytes": "327726",
+      "kernel_exit": "0"
+    },
+    {
+      "updates": "16",
+      "lanes": "32",
+      "mode": "exact",
+      "rounded_equal_exact": "16",
+      "seconds": "1.650",
+      "peak_rss_bytes": "452317184",
+      "peak_commit_bytes": "991162368",
+      "source_bytes": "6233",
+      "kernel_exit": "0"
+    },
+    {
+      "updates": "128",
+      "lanes": "256",
+      "mode": "exact",
+      "rounded_equal_exact": "126",
+      "seconds": "2.924",
+      "peak_rss_bytes": "453730304",
+      "peak_commit_bytes": "992718848",
+      "source_bytes": "49241",
+      "kernel_exit": "0"
+    },
+    {
+      "updates": "1024",
+      "lanes": "2048",
+      "mode": "exact",
+      "rounded_equal_exact": "999",
+      "seconds": "13.053",
+      "peak_rss_bytes": "460185600",
+      "peak_commit_bytes": "1007869952",
+      "source_bytes": "393305",
+      "kernel_exit": "0"
+    },
+    {
+      "updates": "16",
+      "lanes": "32",
+      "mode": "scalar",
+      "rounded_equal_exact": "16",
+      "seconds": "1.825",
+      "peak_rss_bytes": "435728384",
+      "peak_commit_bytes": "927436800",
+      "source_bytes": "2177",
+      "kernel_exit": "0"
+    },
+    {
+      "updates": "128",
+      "lanes": "256",
+      "mode": "scalar",
+      "rounded_equal_exact": "126",
+      "seconds": "2.026",
+      "peak_rss_bytes": "453681152",
+      "peak_commit_bytes": "952446976",
+      "source_bytes": "16289",
+      "kernel_exit": "0"
+    },
+    {
+      "updates": "1024",
+      "lanes": "2048",
+      "mode": "scalar",
+      "rounded_equal_exact": "999",
+      "seconds": "4.148",
+      "peak_rss_bytes": "611430400",
+      "peak_commit_bytes": "1112268800",
+      "source_bytes": "129185",
+      "kernel_exit": "0"
+    }
+  ],
+  "PackedGuard": {
+    "MertensPackedReciprocal.shift_mask_pack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MertensPackedReciprocal.repair_pack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MertensPackedReciprocal.divide_pack_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "PackedReciprocal": {
+    "MertensPackedReciprocal.lane_applyMask": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MertensPackedReciprocal.lane_division_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

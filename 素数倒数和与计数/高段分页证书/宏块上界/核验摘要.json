@@ -1,0 +1,23 @@
+{
+  "logarithmic_integral": {
+    "macro_affine_bounds": 9432,
+    "buckets": 9657715,
+    "numeric_modules": 19,
+    "aggregate_source_seconds": 603.588,
+    "peak_working_set_bytes": 2066391040,
+    "integration_source_seconds": 11.741,
+    "count_interface_source_seconds": 13.071
+  },
+  "affine_channel_envelopes": {
+    "channels": 26,
+    "panels": 1200,
+    "native_minimum_doubled_count_units": 105,
+    "conditional_certified_spare": 90,
+    "source_seconds": 101.747,
+    "peak_working_set_bytes": 1994035200,
+    "premises": [
+      "StageChannelEstimates",
+      "StageResidualDecomposition"
+    ]
+  }
+}

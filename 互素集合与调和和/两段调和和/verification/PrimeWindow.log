@@ -1,0 +1,4 @@
+'HarmonicIntervals.singleton_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicIntervals.singleton_prime_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicIntervals.singleton_window_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicIntervals.interval_partner' depends on axioms: [propext, Classical.choice, Quot.sound]

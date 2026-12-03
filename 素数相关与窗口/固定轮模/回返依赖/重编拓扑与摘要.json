@@ -1,0 +1,226 @@
+{
+  "root": "FrozenGeometricReturnBudget",
+  "mode": "read-only static source audit; not a Lean verdict",
+  "missing_modules": [],
+  "module_count": 175,
+  "private_source_bytes": 1624184,
+  "community_modules": [
+    {
+      "module": "Conjectures.Goldbach.FrontierGrhMediumZones",
+      "sha256": "c1672f00730f7fe194dda0e9a11dcc0e23cea60488902daa4ed3f9b0047ca852",
+      "saved_verified_sha256": "c1672f00730f7fe194dda0e9a11dcc0e23cea60488902daa4ed3f9b0047ca852"
+    },
+    {
+      "module": "Conjectures.Goldbach.LowSkirtFromShortProgressions",
+      "sha256": "3cfdf0dc42be3040d2334eec73827d95ab3f667a85087c7bf74adddf4a6e178e",
+      "saved_verified_sha256": "3cfdf0dc42be3040d2334eec73827d95ab3f667a85087c7bf74adddf4a6e178e"
+    },
+    {
+      "module": "Conjectures.Goldbach.BeaumontOneSidedHoleCluster",
+      "sha256": "3eb7971f855f83946165711c9a60699827e05fe4bcec5a4291a54735fd7c8c9d",
+      "saved_verified_sha256": "3eb7971f855f83946165711c9a60699827e05fe4bcec5a4291a54735fd7c8c9d"
+    },
+    {
+      "module": "Conjectures.Goldbach.EstermannAlmostAllPolylog",
+      "sha256": "75f5a5116112cba5344220d099f497e66618df419ead6ba0b26f6369e2fe9a22",
+      "saved_verified_sha256": "75f5a5116112cba5344220d099f497e66618df419ead6ba0b26f6369e2fe9a22"
+    },
+    {
+      "module": "Conjectures.Goldbach.DynThinWindowExceptions",
+      "sha256": "baa323160087fbba2b827f57090f6e7e4041a6161c5248d0bde7001c241136fb",
+      "saved_verified_sha256": "baa323160087fbba2b827f57090f6e7e4041a6161c5248d0bde7001c241136fb"
+    },
+    {
+      "module": "Conjectures.Goldbach.ContinuousParseval",
+      "sha256": "cfba77733f1656cd91e703bcb0e203892664b47d19f8454cc42d13ef8cad0473",
+      "saved_verified_sha256": "cfba77733f1656cd91e703bcb0e203892664b47d19f8454cc42d13ef8cad0473"
+    },
+    {
+      "module": "Conjectures.Goldbach.FrontierSkirtPolylogModuli",
+      "sha256": "43369398c259780cab6621dfe154acd307013375d54deed90a34b8ddde096467",
+      "saved_verified_sha256": "43369398c259780cab6621dfe154acd307013375d54deed90a34b8ddde096467"
+    }
+  ],
+  "affected_topological_order": [
+    {
+      "module": "UnconditionalSmallDenominatorTransport",
+      "size_bytes": 20180,
+      "sha256": "b8077bd03cf07080615a09b8b9dcc0a9157962fd6f4b394aeaa99e6434748ac4",
+      "imports": [
+        "Conjectures.Goldbach.LowSkirtFromShortProgressions",
+        "TotientRatioAverage",
+        "CubePrefixPrimeEnergy"
+      ]
+    },
+    {
+      "module": "UnconditionalTailAsymptotic",
+      "size_bytes": 7320,
+      "sha256": "416c852bb3418fc164e4282bde2274ee18ccdfc8087d4bb7f14a04a28def5f14",
+      "imports": [
+        "UnconditionalSmallDenominatorTransport",
+        "UnconditionalTailGeometry"
+      ]
+    },
+    {
+      "module": "UnconditionalDirichletPrefix",
+      "size_bytes": 21024,
+      "sha256": "4e49b77836c6f69c7cd7439d6de1c983c519ae67b0f6d6c1d01a03012e40a236",
+      "imports": [
+        "UnconditionalTailAsymptotic",
+        "SelectedPrimeTransfer",
+        "FareyArcMultiplicity"
+      ]
+    },
+    {
+      "module": "UnconditionalSmallDenominatorTail",
+      "size_bytes": 4741,
+      "sha256": "4ad449472e00dec4ed9579fa5c02c52c6f4655d3a575cd5f65f5daabc2e301e2",
+      "imports": [
+        "UnconditionalTailAsymptotic",
+        "Conjectures.Goldbach.BeaumontOneSidedHoleCluster"
+      ]
+    },
+    {
+      "module": "UnconditionalFullPrefix",
+      "size_bytes": 15730,
+      "sha256": "7ebea40b7c7be57f8012c0655bbe26c787d7e2e47ccf6ec8e33bef0c27250efb",
+      "imports": [
+        "UnconditionalDirichletPrefix",
+        "UnconditionalSmallDenominatorTail"
+      ]
+    },
+    {
+      "module": "GuardedLateDirichletPrefix",
+      "size_bytes": 20837,
+      "sha256": "167ebcbdb6b8f3416959497d75b79ee40433e298417565db67bf2c72be0c30ae",
+      "imports": [
+        "UnconditionalFullPrefix"
+      ]
+    },
+    {
+      "module": "SmallDeterminantCover",
+      "size_bytes": 9414,
+      "sha256": "204139b153629b75190eca995334d512c8a458e13a10f315e77a98e2efa91c68",
+      "imports": [
+        "UnconditionalSmallDenominatorTransport",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics"
+      ]
+    },
+    {
+      "module": "WideSmallRationalShell",
+      "size_bytes": 10289,
+      "sha256": "94eb8ab2fdca9919cd785063a9665dedaf60e7152e9fcefaa64c98f7c9184118",
+      "imports": [
+        "BeaumontWiderWindowScale",
+        "DyadicOrbitErrorScale",
+        "GuardedLateDirichletPrefix",
+        "SmallDeterminantCover",
+        "UnconditionalSmallDenominatorTail"
+      ]
+    },
+    {
+      "module": "FrozenGeometricTest",
+      "size_bytes": 13154,
+      "sha256": "70f1e4bba7227bd4538db8849c3be2be31ff55d26b6b2c80d6e5daf3cd21494e",
+      "imports": [
+        "SharpHalfPacketMeasure",
+        "WideSmallRationalShell"
+      ]
+    },
+    {
+      "module": "SharpGuardedFareyCore",
+      "size_bytes": 7633,
+      "sha256": "9b2f9bf11e95064cc07eec52bcffe47d648f397633cd75094d2adc9461f7058b",
+      "imports": [
+        "SharpPacketBoundaryEnergy",
+        "UnconditionalFullPrefix"
+      ]
+    },
+    {
+      "module": "UnconditionalHighestPrimePeaks",
+      "size_bytes": 8693,
+      "sha256": "86f5fecbba0f95e30cbc31481151ed1ce7f0261fb8f3d07517c0be82d81b22ad",
+      "imports": [
+        "UnconditionalFullPrefix",
+        "Conjectures.Goldbach.EstermannAlmostAllPolylog"
+      ]
+    },
+    {
+      "module": "FrozenIntermediateHeightTarget",
+      "size_bytes": 18785,
+      "sha256": "dc30e076f4ae46688da4b9d56534d0dada73925c07a2c717e8ebc86e0b87f63f",
+      "imports": [
+        "StaticLongConductorBudget",
+        "UnconditionalHighestPrimePeaks"
+      ]
+    },
+    {
+      "module": "SharpGuardedIntermediateHeightTarget",
+      "size_bytes": 5551,
+      "sha256": "cc0d2d80dfaa40bec8b435f9cc24b160d14156d25f9bc10ac7c90bdd690d9e12",
+      "imports": [
+        "SharpGuardedFareyCore",
+        "FrozenIntermediateHeightTarget"
+      ]
+    },
+    {
+      "module": "SharpGuardedHigherPeakTarget",
+      "size_bytes": 5970,
+      "sha256": "fce1dbec70814d5c9241b1baf0f34ea405940df5af27dd09cc938e2a860392b0",
+      "imports": [
+        "SharpGuardedIntermediateHeightTarget",
+        "SharpHalfPacketMeasure"
+      ]
+    },
+    {
+      "module": "GuardedRamanujanModel",
+      "size_bytes": 8698,
+      "sha256": "e2944a1b9d3a76408ebab3c4f38f504121e28df8b31b6bee76de3a40f97e8da0",
+      "imports": [
+        "SharpGuardedHigherPeakTarget",
+        "LongConductorExceptionalEnergy"
+      ]
+    },
+    {
+      "module": "FrozenCircleModelSmall",
+      "size_bytes": 5595,
+      "sha256": "9683db76c31a8e37568fac20092086a5d21c4a30ec70bd34a193030ade42184d",
+      "imports": [
+        "GuardedRamanujanModel",
+        "UnconditionalSmallDenominatorTail"
+      ]
+    },
+    {
+      "module": "GuardedModelCircleTail",
+      "size_bytes": 8784,
+      "sha256": "6d3e6bba8df7fee854bb769178816bdba5be5455047af8b34f2e938dacaaf1fc",
+      "imports": [
+        "GuardedRamanujanModel",
+        "RamanujanModelTail"
+      ]
+    },
+    {
+      "module": "FrozenGeometricPairModel",
+      "size_bytes": 7916,
+      "sha256": "b9a365eb26d4341f91fbfaa041ed94858599c68d312eeae8623d35e57ba5252f",
+      "imports": [
+        "FrozenGeometricTest",
+        "FrozenCircleModelSmall",
+        "GuardedModelCircleTail"
+      ]
+    },
+    {
+      "module": "FrozenGeometricReturnBudget",
+      "size_bytes": 18705,
+      "sha256": "6b465f8a319d86adfb06e788a9dec25a4a03bcfd6796356381892576b4fc699d",
+      "imports": [
+        "AllRadiusPrimeResidueEnergy",
+        "FrozenGeometricPairModel",
+        "FrozenCubePrefixBudget",
+        "FrozenSparseRationalArcs"
+      ]
+    }
+  ],
+  "same_byte_duplicate_groups": 92,
+  "name_collisions": 270
+}

@@ -1,0 +1,2 @@
+'QuadraticPrimeFejer.centered_window_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPrimeFejer.scaled_norm_sq_le_gram' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,138 @@
+中央带逐点估计的障碍
+
+适用范围
+
+本笔记固定 LogCutoffInnerNondivisiblePeakMass.lean 中的 Fejér 权、线性 taper、外缘和大模数删减。结论检验把实际 dyadic 素数对余项换成任意满足同一粗逐项界的序列之后，是否仍能从这些条件推出所需的对数节省。
+
+一、陈述与有限位置
+
+令 n 为正整数，M = packetFejerMesh(n) = ⌊n^(51/100)⌋+1，
+R = packetBandRadius(n)，r = ⌊R/2⌋，B = 64(M−1)，
+D = ⌊n^(101/200)⌋−1，d = sparseDyadicShiftModulus(n)。
+这里 n≥1，故 D 与 Lean 的自然数减法定义一致。d 是严格大于
+⌊n^(41/100)⌋ 的最小 2 的幂，且 d≥n^(41/100)。
+
+记全偶带 A = {h∈ℤ : |h|≤B，h 为偶数}，最终保留的有限集为
+
+    T = {h∈A : r<|h|<B−D，d∤|h|}。
+
+T 的两条边界均为严格不等式。这正是 Lean 的
+mem_innerNondivisibleDyadicPrimePairShifts。
+
+写 e(t)=exp(2πit)，F_M(t)=|M⁻¹∑_{u=0}^{M−1}e(ut)|²。
+任选单个格点 j∈{0,…,M−1}，置 t_j=j/M，J={j}，
+w_j(t)=F_M(t−t_j)^64。保留原来的实值 taper
+
+    ρ_r(h)=1−plateauLagWeight(r,h)，
+
+并沿用原配对的正相位约定
+
+    m_j(h)=∫_0^1 w_j(t)e(ht)dt。
+
+对每个 n、j 定义实偶序列 E_{n,j}(h)=n cos(2π h t_j)。
+存在与 j 无关的 n₀，使得对所有 n≥n₀ 和所有上述 j，
+
+    ∑_{h∈T} ρ_r(h) Re(m_j(h) E_{n,j}(h)) ≥ n/8。
+
+有限损失来自 A 内以下三个位置。计数包含正负两端，必要时可重叠。
+
+    位置                     对应条件                           位置数上界
+    下沿及 taper              |h| ≤ 2r                           2r+1
+    两端外壳                  B−D ≤ |h| ≤ B                     2(D+1)
+    大模数的整倍数            d ∣ |h|                           2⌊B/d⌋+1
+
+第一行计数用偶性。第二行的每个整数区间含 D+1 个位置，取并集只会减少计数。第三行在整个整数带内恰有 2⌊B/d⌋+1 个位置。d 是至少为 2 的 2 的幂，因此这些位置全为偶数，计数也适用于 A。
+
+二、全偶带下界
+
+Fejér 平方和展开成有限 Fourier 级数
+
+    F_M(t) = ∑_{|u|≤M−1} b_u e(ut)，  b_u = (M−|u|)/M²。
+
+将 b 在该区间外延拓为零。b 非负、偶对称，总和为 1，最大值为 1/M。
+令 a=b^{*64} 为其 64 重卷积，则
+
+    P(t) := F_M(t)^64 = ∑_{|h|≤B} a_h e(ht)，
+    a_h ≥ 0，a_{−h}=a_h，∑_h a_h=1，a_h≤1/M。
+
+最后一个界可逐次使用 (b*c)_h ≤ (1/M)∑_v c_v，其中 c 是非负的单位质量卷积。平移和指数正交性给出 m_j(h)=a_{−h}e(h t_j)=a_h e(h t_j)。因此每个滞后的实配对是非负的平方
+
+    Re(m_j(h) E_{n,j}(h)) = n a_h cos²(2π h t_j)。
+
+半周期平移筛出偶频率。对每个实数 x，
+
+    ∑_{h∈A} a_h cos(2π h x) = (P(x)+P(x+1/2))/2 ≥ 0。
+
+在 x=0 使用 P(0)=1，得到 ∑_{h∈A}a_h≥1/2。在 x=2t_j 使用同一公式，再代入 cos²θ=(1+cos(2θ))/2，得到对所有 j 一致成立的界
+
+    ∑_{h∈A} a_h cos²(2π h t_j) ≥ 1/4。
+
+三、从全偶带到实际保留带的损失
+
+令 τ_s(h)=max(0,s−|h|)/s。对 r>0，原权定义为
+ρ_r=1−2τ_{2r}+τ_r。直接代入可得，ρ_r 在 |h|≤r 为 0，在
+r≤|h|≤2r 为 |h|/r−1，在 |h|≥2r 为 1。于是 0≤ρ_r≤1。
+从 A 中去掉上述三个有限位置集，剩余点都在 T 内，且 ρ_r=1。
+T 中其余各项也非负。用 cos²≤1，可以分别扣除三个位置集的 a_h 总质量。
+
+1. 下沿及 taper。由 a_h≤1/M，损失至多 (2r+1)/M。最终有
+   2r≤R≤n^(6/25)，并且 M>n^(51/100)，故损失至多 2n^(−27/100)。
+
+2. 两端外壳。M^128 a_h 恰是由 0,…,M−1 中的数字组成的 64 对
+   (u_i,v_i) 满足 ∑_i(u_i−v_i)=h 的组数。将各对换成两个数字
+   u_i 和 M−1−v_i，128 个数字的和变为 B+h。当 h≥0 时，把所有
+   数字 x 换成 M−1−x，该和变为 B−h。h<0 时，B+h 已等于 B−|h|。
+   因此外壳上的计数是总和 B−|h|≤D 的 128 个非负数字的组数。
+   前 127 个数字均在 0,…,D 内，最后一个由方程确定。
+
+       ∑_{B−D≤|h|≤B} a_h ≤ 2(D+1)^128/M^128 ≤ 2n^(−16/25)。
+
+   最后一步用 D+1≤n^(101/200)，128·(101/200−51/100)=−16/25。
+   这里用的是单格点的中心系数，因此分母保留了全部 128 次幂。
+
+3. 大模数整倍数。由 a_h≤1/M，损失至多 (2⌊B/d⌋+1)/M。
+   最终有 B≤n^(13/25)。因此位置数至多 2n^(11/100)+1，
+   损失至多 3n^(−2/5)。
+
+综合以上三项，所有 j 共享同一显式下界
+
+    n⁻¹ ∑_{h∈T} ρ_r(h) Re(m_j(h) E_{n,j}(h))
+      ≥ 1/4 − 2n^(−27/100) − 2n^(−16/25) − 3n^(−2/5)。
+
+取 n₀ 使上述尺度界成立，再取 n₀≥⌈56^(100/27)⌉。三项损失之和至多
+7n^(−27/100)≤1/8，得到所述 n/8。
+
+四、与原引理的关系
+
+每个 E_{n,j} 实值、偶对称且 |E_{n,j}(h)|≤n，因此满足实际 dyadic
+余项已证明的粗界 3n(1+log n)²。单格点权也满足原有测度规模，因为
+∫_0^1 w_j(t)dt=a_0≤1/M≤2n^(−3/25)。下界对每个格点位置成立，
+包括落在既有几何允许区域的格点。实际选点集合的大小仍由原构造决定。
+
+本例的反例对象仅是从粗逐项界、偶对称和单格点 Fejér 权推出中央带
+o(n/(1+log n)²) 的抽象蕴含。E_{n,j} 按给定格点定义，构造中出现的
+变量只有 n、j 和 h。原引理约束的是实际 dyadic 素数对计数减去奇异
+级数主项的余项，以及由真实素数和定义的峰集。真正的中央带估计仍
+需要利用这种算术结构或实际余项在所选格点上的带相位抵消。
+
+源码对应位置
+
+- edge/LogCutoffInnerNondivisiblePeakMass.lean
+  mem_innerNondivisibleDyadicPrimePairShifts
+  rectangularDyadicWeightedPrimePairError_innerNondivisible
+- edge/FejerOuterShell.lean
+  centeredFejerPowerCoeff_le_of_outer_edge
+  fejerPow64OuterShell_card_le
+- lean/CenteredFejerCoefficients.lean
+  intervalWeightFourierMoment_shiftedFejerPower_eq_coeff
+  centeredFejerPowerCoeff_le_inv
+- lean/FejerParityCenterModel.lean
+  integerFourierPhase_add_half
+- lean/SlidingFejerLagWindow.lean
+  triangularLagWeight，plateauLagWeight
+- lean/BandDensityScale.lean
+  eventually_packet_band_radius_scale
+- lean/FejerMiddleLagRange.lean
+  eventually_packetFejer_bandwidth_le_rpow
+- sparse/DyadicDivisibleShiftBudget.lean
+  sparseDyadicShiftModulus_ge，eventually_dyadic_prime_pair_deviation_bound

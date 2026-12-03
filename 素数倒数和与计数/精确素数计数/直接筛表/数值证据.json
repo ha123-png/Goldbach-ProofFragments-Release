@@ -1,0 +1,44 @@
+{
+  "mathematical_object": "严格素数倒数和下界",
+  "prime_table": {
+    "range_start": 1048576,
+    "range_stop_exclusive": 1000000000001,
+    "step": 8192,
+    "end_block_width": 4097,
+    "encoding": "little-endian uint32, no header",
+    "total_bins": 122070185,
+    "bytes": 488280740,
+    "sha256": "819a877428636c83e2f4af1686507ef2fdaa5a7f589ac8d19a4ccf04457e4c40",
+    "table_count": 37607829993,
+    "prior_primes": 82025,
+    "prime_sieve_release": "v12.9",
+    "source_archive_sha256": "0638f82a3dc35c0dc0b598857dfd1bc280b6de71e930724a40a35af60b440278",
+    "independent_sample_windows": 99,
+    "independent_sample_bins": 6336,
+    "pi_at_10_pow_12": 37607912018
+  },
+  "strict_reciprocal_bound": {
+    "interval": [
+      10000000001,
+      1000000000000
+    ],
+    "integers": 990000000000,
+    "comparison_intervals": 5416858,
+    "scale": 1152921504606846976,
+    "scaled_mertens_upper": 301485769279902236,
+    "scaled_minimum_margin": 71914626360,
+    "minimum_margin_interval": [
+      717162635264,
+      717163315199
+    ],
+    "wall_seconds": 40.61,
+    "peak_rss_kib": 4480,
+    "exit": 0,
+    "positive_smoke_checked_intervals": 31,
+    "negative_smoke_cases": [
+      "wrong length",
+      "prefix count differs from iterator",
+      "impossible prime count"
+    ]
+  }
+}

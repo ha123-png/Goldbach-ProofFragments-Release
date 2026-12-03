@@ -1,0 +1,8 @@
+{
+  "bound_inclusive": 3000000,
+  "number_of_violations": 0,
+  "first_violation": null,
+  "maximum_at_x": 450,
+  "numerator": 28,
+  "denominator": 135
+}

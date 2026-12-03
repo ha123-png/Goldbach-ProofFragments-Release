@@ -1,0 +1,15 @@
+import Mathlib
+import Main
+import Conjectures.Goldbach.FrontierGrhMediumZones
+import Conjectures.Goldbach.BeaumontOneSidedHoleCluster
+import Conjectures.Goldbach.EstermannAlmostAllPolylog
+import Conjectures.Goldbach.DynThinWindowExceptions
+import Conjectures.Goldbach.ContinuousParseval
+import Conjectures.Goldbach.FrontierSkirtPolylogModuli
+
+namespace FourthSessionAudit
+
+theorem community_environment_has_dirichlet_grh : Goldbach.GRH := LFunction_eq_zero_re
+
+end FourthSessionAudit
+

@@ -1,0 +1,21 @@
+{
+  "native_full_sweep": {
+    "first": 100000000001,
+    "stop_exclusive": 1000000000001,
+    "verified_integers": 900000000000,
+    "primes_below_stop": 37607912018,
+    "min_margin_num": 6327339444872837436,
+    "margin_den": 109951162777600,
+    "worst_bin_half_open": [
+      110486339584,
+      110486347776
+    ],
+    "exit": 0
+  },
+  "lean_interfaces": {
+    "source_sha256": "77f06ec7e19a8a4d7dbb52ece499a5e24f325c636906a58b6b7a997d6d627670",
+    "compile_exit": "0",
+    "seconds": "99.68",
+    "audit_exit": "0"
+  }
+}

@@ -1,0 +1,10 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Source SHA-256 1d2ab4e33cf91ca9ba3f4a51c759a15164bab878db3aa1204416702047e2b7cf
+lean -j 1 -M 3500 --root=<source directory> -o FixedSixteenGrid.olean FixedSixteenGrid.lean
+'FixedSixteenGrid.hits_grid_of_width_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSixteenGrid.packing_has_grid_avoider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSixteenGrid.grid_avoider_axis_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSixteenGrid.left_grid_avoider_center_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSixteenGrid.explicit_southwest_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit 0 in 13.53 seconds

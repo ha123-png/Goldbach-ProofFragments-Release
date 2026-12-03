@@ -1,0 +1,66 @@
+{
+  "fresh_checks": {
+    "cubic_tail_exact_sieve_and_pair_enumeration": {
+      "anchor": 110485487615,
+      "results": [
+        {
+          "inclusive_prime_range": [
+            4861,
+            9973
+          ],
+          "primes": 579,
+          "pairs": 167331
+        },
+        {
+          "inclusive_prime_range": [
+            4799,
+            9973
+          ],
+          "primes": 584,
+          "pairs": 170236
+        }
+      ]
+    },
+    "two_endpoint_synthetic_case": {
+      "anchors": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "minimum_groups_from_exhaustive_dynamic_program": 2,
+      "groups_from_released_solver": 2
+    },
+    "one_macro_certificate_source_generation": {
+      "GridLiMacroAll.lean": "fec8b7551cb6f3664bdb6ed8b0ebba090b27263d96c4fce8a6177c051bc6e2d4",
+      "GridLiMacroData.lean": "446d67a484dce2a7dd9f45dbaea31efe862db29b387bb32a6e110e83401861a8",
+      "GridLiMacroPages00To00.lean": "f7482c0c67f8b9024d7764d043e70cb22a74c923ee47bece69efbf5b5312923e"
+    },
+    "publish_python_syntax_files": 24,
+    "standalone_range_budget_source_check": {
+      "source": "精确素数计数/直接筛表/lean/RangeBudget.lean",
+      "theorem": "MertensLargeLower.square_tail_budget_of_tail",
+      "source_sha256": "6a772411ef0ef8803488aa1e07e671e325da1c614b588f930e843f4d2604bacd",
+      "lean_version": "4.36.0",
+      "platform": "Windows",
+      "configuration": "existing read-only Mathlib package objects, single thread, source check",
+      "exit": 0,
+      "wall_seconds": 13.87
+    }
+  },
+  "consistency_of_archived_runs": {
+    "psi_integers": 900000000000,
+    "all_four_group_histograms_cover_buckets": 9657715,
+    "adaptive_groups": 528533,
+    "integer_margin_in_units_1_over_256": 0
+  },
+  "scope": "Small recomputations, existing receipt consistency, and a standalone Lean source check of the conditional range budget. Full numerical runs and formal assemblies were not repeated."
+}

@@ -1,0 +1,59 @@
+{
+  "checked_utc": "2026-12-03T10:15:13.766878+00:00",
+  "index_sha256": "381489063ca89bef1bbe8fbcfa86ab871247c86dcb42983438a35755d5d405c7",
+  "source_audit": "mertens-new-dependency-audit-complete.json",
+  "source_audit_sha256": "2ee1dc19743d44315a5bbc7b820ed685292e55352beba033b8c366363c0fe85d",
+  "bridge": {
+    "module": "Conjectures.Goldbach.MertensAbelBridge",
+    "bytes": 10663,
+    "sha256": "465286dcd0cb1ecfaa5144d76390fb16ef89af0aca8eced64059cc37a19e7100",
+    "imports": [
+      "Mathlib"
+    ]
+  },
+  "f8_plus_fixed_bridge": {
+    "count": 17,
+    "modules": [
+      "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+      "Conjectures.Cuts.Task13c79ee6587a766928235438",
+      "Conjectures.Cuts.Task1a84cf0e5a18f577266c9f75",
+      "Conjectures.Cuts.Task205278aa2a17617033c3bd76",
+      "Conjectures.Cuts.Task37c554ff148b52930367d702",
+      "Conjectures.Cuts.Task405ad22f3ddbf08b772029c0",
+      "Conjectures.Cuts.Task67355b135a5a1ae0ca134930",
+      "Conjectures.Cuts.Task7009fae2c18e45438884b677",
+      "Conjectures.Cuts.Task7297637066adea8289a754b2",
+      "Conjectures.Cuts.Task875e5842896d193009aad8d8",
+      "Conjectures.Cuts.Task9517ac57ee2129528abaeb93",
+      "Conjectures.Cuts.Taska94d632967570e9e5d4aeac8",
+      "Conjectures.Cuts.Taskeceaf3483a0ccb96f1573838",
+      "Conjectures.Cuts.Taskf8b359064b599a6e3ae676e9",
+      "Conjectures.Goldbach.MertensAbelBridge",
+      "Conjectures.Goldbach.MertensSmallRangeCert",
+      "Conjectures.Goldbach.RhSchoenfeldPsi"
+    ]
+  },
+  "f8_body_inlined_plus_fixed_bridge": {
+    "count": 16,
+    "modules": [
+      "Conjectures.Cuts.Refute381823bab84c203ff962aeb2",
+      "Conjectures.Cuts.Task13c79ee6587a766928235438",
+      "Conjectures.Cuts.Task1a84cf0e5a18f577266c9f75",
+      "Conjectures.Cuts.Task205278aa2a17617033c3bd76",
+      "Conjectures.Cuts.Task37c554ff148b52930367d702",
+      "Conjectures.Cuts.Task405ad22f3ddbf08b772029c0",
+      "Conjectures.Cuts.Task67355b135a5a1ae0ca134930",
+      "Conjectures.Cuts.Task7009fae2c18e45438884b677",
+      "Conjectures.Cuts.Task7297637066adea8289a754b2",
+      "Conjectures.Cuts.Task875e5842896d193009aad8d8",
+      "Conjectures.Cuts.Task9517ac57ee2129528abaeb93",
+      "Conjectures.Cuts.Taska94d632967570e9e5d4aeac8",
+      "Conjectures.Cuts.Taskeceaf3483a0ccb96f1573838",
+      "Conjectures.Goldbach.MertensAbelBridge",
+      "Conjectures.Goldbach.MertensSmallRangeCert",
+      "Conjectures.Goldbach.RhSchoenfeldPsi"
+    ],
+    "assumption": "Copy f8 body preserving outer namespace and its original imports; do not import f8 root module."
+  },
+  "validation": "Static source/import analysis only. No Lean compile or platform submission."
+}

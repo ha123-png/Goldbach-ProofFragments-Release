@@ -1,0 +1,268 @@
+{
+  "source_sha256": "a1cbaee601b64f68eb24f34844a2db8a8f2bac493b0449f3e12f899ef0a748a5",
+  "source_bytes": 2080781,
+  "static_guard": "pass",
+  "hard_engine": "modfive-chunk",
+  "decision": "Q21ModFiveDecision",
+  "paged_coverage": {
+    "source": "explicit production intervals",
+    "page_count": 259,
+    "closed_numeric_declarations": 52,
+    "by_module": {
+      "Q21StageBaselineP3Shard00": [
+        {
+          "family": "P3",
+          "first": 0,
+          "past": 8
+        }
+      ],
+      "Q21StageBaselineP3Shard08": [
+        {
+          "family": "P3",
+          "first": 8,
+          "past": 16
+        }
+      ],
+      "Q21StageBaselineP3Shard16": [
+        {
+          "family": "P3",
+          "first": 16,
+          "past": 24
+        }
+      ],
+      "Q21StageBaselineP3Shard24": [
+        {
+          "family": "P3",
+          "first": 24,
+          "past": 32
+        }
+      ],
+      "Q21StageBaselineP3Shard32": [
+        {
+          "family": "P3",
+          "first": 32,
+          "past": 37
+        }
+      ],
+      "Q21StageBaselineP4Shard00": [
+        {
+          "family": "P4",
+          "first": 0,
+          "past": 8
+        }
+      ],
+      "Q21StageBaselineP4Shard08": [
+        {
+          "family": "P4",
+          "first": 8,
+          "past": 16
+        }
+      ],
+      "Q21StageBaselineP4Shard16": [
+        {
+          "family": "P4",
+          "first": 16,
+          "past": 24
+        }
+      ],
+      "Q21StageBaselineP4Shard24": [
+        {
+          "family": "P4",
+          "first": 24,
+          "past": 32
+        }
+      ],
+      "Q21StageBaselineP4Shard32": [
+        {
+          "family": "P4",
+          "first": 32,
+          "past": 37
+        }
+      ],
+      "Q21StageBaselineP5Shard00": [
+        {
+          "family": "P5",
+          "first": 0,
+          "past": 4
+        }
+      ],
+      "Q21StageBaselineP5Shard04": [
+        {
+          "family": "P5",
+          "first": 4,
+          "past": 8
+        }
+      ],
+      "Q21StageBaselineP5Shard08": [
+        {
+          "family": "P5",
+          "first": 8,
+          "past": 12
+        }
+      ],
+      "Q21StageBaselineP5Shard12": [
+        {
+          "family": "P5",
+          "first": 12,
+          "past": 16
+        }
+      ],
+      "Q21StageBaselineP5Shard16": [
+        {
+          "family": "P5",
+          "first": 16,
+          "past": 20
+        }
+      ],
+      "Q21StageBaselineP5Shard20": [
+        {
+          "family": "P5",
+          "first": 20,
+          "past": 24
+        }
+      ],
+      "Q21StageBaselineP5Shard24": [
+        {
+          "family": "P5",
+          "first": 24,
+          "past": 28
+        }
+      ],
+      "Q21StageBaselineP5Shard28": [
+        {
+          "family": "P5",
+          "first": 28,
+          "past": 32
+        }
+      ],
+      "Q21StageBaselineP5Shard32": [
+        {
+          "family": "P5",
+          "first": 32,
+          "past": 36
+        }
+      ],
+      "Q21StageBaselineP5Shard36": [
+        {
+          "family": "P5",
+          "first": 36,
+          "past": 37
+        }
+      ],
+      "Q21StageBaselineM2Shard00": [
+        {
+          "family": "M2",
+          "first": 0,
+          "past": 8
+        }
+      ],
+      "Q21StageBaselineM2Shard08": [
+        {
+          "family": "M2",
+          "first": 8,
+          "past": 16
+        }
+      ],
+      "Q21StageBaselineM2Shard16": [
+        {
+          "family": "M2",
+          "first": 16,
+          "past": 24
+        }
+      ],
+      "Q21StageBaselineM2Shard24": [
+        {
+          "family": "M2",
+          "first": 24,
+          "past": 32
+        }
+      ],
+      "Q21StageBaselineM2Shard32": [
+        {
+          "family": "M2",
+          "first": 32,
+          "past": 37
+        }
+      ],
+      "Q21StageBaselineM3Narrow26Group00": [
+        {
+          "family": "M3",
+          "first": 0,
+          "past": 8
+        }
+      ],
+      "Q21StageBaselineM3Narrow26Group08": [
+        {
+          "family": "M3",
+          "first": 8,
+          "past": 16
+        }
+      ],
+      "Q21StageBaselineM3Narrow26Group16": [
+        {
+          "family": "M3",
+          "first": 16,
+          "past": 24
+        }
+      ],
+      "Q21StageBaselineM3Narrow26Late24Eight": [
+        {
+          "family": "M3",
+          "first": 24,
+          "past": 32
+        }
+      ],
+      "Q21StageBaselineM3Narrow26Group32": [
+        {
+          "family": "M3",
+          "first": 32,
+          "past": 37
+        }
+      ],
+      "Q21StageBaselineSquareShard00": [
+        {
+          "family": "Square",
+          "first": 0,
+          "past": 37
+        }
+      ],
+      "Q21StageBaselineDiagonalShard00": [
+        {
+          "family": "Diagonal",
+          "first": 0,
+          "past": 8
+        }
+      ],
+      "Q21StageBaselineDiagonalShard08": [
+        {
+          "family": "Diagonal",
+          "first": 8,
+          "past": 16
+        }
+      ],
+      "Q21StageBaselineDiagonalShard16": [
+        {
+          "family": "Diagonal",
+          "first": 16,
+          "past": 24
+        }
+      ],
+      "Q21StageBaselineDiagonalShard24": [
+        {
+          "family": "Diagonal",
+          "first": 24,
+          "past": 32
+        }
+      ],
+      "Q21StageBaselineDiagonalShard32": [
+        {
+          "family": "Diagonal",
+          "first": 32,
+          "past": 37
+        }
+      ]
+    }
+  },
+  "numerical_receipts_count": 106,
+  "paged_receipts_count": 61
+}

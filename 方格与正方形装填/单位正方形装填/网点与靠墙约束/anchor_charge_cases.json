@@ -1,0 +1,90 @@
+{
+  "assumptions": {
+    "geometry": "Each listed anchor fits in the 4.661 unit-scale container, has |a|+|b| > 1.09, and has its center at distance at most one from a wall. The lower-wall bottleneck is sent to the left wall by the verified dihedral reduction.",
+    "blocked_charge": "For each capacity-one feature, count its weight if every original winning set has convex hull meeting the open anchor core. Any other interior-disjoint open square is convex, so it cannot contain an entire winning set of a blocked feature. A directly weighted point in the core is also blocked.",
+    "comparison": "For one anchor, blocked charge > M - 16q excludes a configuration if every other square contributes at least q. The per-square comparison assumptions below are essential. Each test is a fixed-anchor rational calculation and supplies no coverage of an angle-center box."
+  },
+  "platform": {
+    "source_sha256": "fc7780bebd059c8fae04c11744c7ae669e3feff749157324014fe566a69f9ea8",
+    "container_side": "4661/1000",
+    "parent_side": "1",
+    "orbit_count": 381,
+    "rule_count": 3048,
+    "budget": 16940160,
+    "comparison_per_square": 996481,
+    "comparison_scope": "The verified Taskcd246ba7422a3ce20e0bae50 legal predicate covers a square when its width is at most 1.09 or its center is more than one unit from every wall. The one-anchor counting inference uses this predicate for all 16 other squares.",
+    "one_anchor_threshold": 996464,
+    "samples": [
+      {
+        "id": "left-lower-inner-face",
+        "center_physical": ["1", "7/10"],
+        "half_angle": "1/3",
+        "inset_physical": "1/1000000",
+        "core_charge": 985512,
+        "blocked_charge": 1020618
+      },
+      {
+        "id": "left-wall-lower",
+        "center_physical": ["7/10", "3/2"],
+        "half_angle": "1/3",
+        "inset_physical": "1/1000000",
+        "core_charge": 776405,
+        "blocked_charge": 776405
+      },
+      {
+        "id": "left-wall-midpoint",
+        "center_physical": ["7/10", "4661/2000"],
+        "half_angle": "1/3",
+        "inset_physical": "1/1000000",
+        "core_charge": 910348,
+        "blocked_charge": 910348
+      }
+    ]
+  },
+  "r071": {
+    "source_url": "https://raw.githubusercontent.com/Guzhou0806/n17-square-packing/8c11f6962506940c5de67a9fa73b3d1e2e151196/certificates/R071-C029/bounds/c027/certificate.json",
+    "source_sha256": "15b6bf6a936eba71338c9ea3e3b9966ae21db8116a6f5a92a8b5da5ccabed469",
+    "container_side": "4613/1000",
+    "parent_side": "4613/4661",
+    "point_count": 20860,
+    "rule_count": 7048,
+    "budget": 17000448944,
+    "comparison_per_square": 1000026844,
+    "comparison_scope": "The replayed R071 minimum is for its original normalized container 4.66044275. The samples use parent side 4613/4661, so their normalized container is 4.661. The old minimum only defines an illustrative comparison threshold at this new target.",
+    "one_anchor_threshold": 1000019440,
+    "samples": [
+      {
+        "id": "left-lower-inner-face",
+        "center_physical": ["4613/4661", "32291/46610"],
+        "half_angle": "1/3",
+        "inset_physical": "1/1000000000",
+        "core_charge": 1015677867,
+        "blocked_charge": 1020807883
+      },
+      {
+        "id": "left-wall-lower",
+        "center_physical": ["32291/46610", "13839/9322"],
+        "half_angle": "1/3",
+        "inset_physical": "1/1000000000",
+        "core_charge": 1011674262,
+        "blocked_charge": 1011674262
+      },
+      {
+        "id": "left-wall-midpoint",
+        "center_physical": ["32291/46610", "4613/2000"],
+        "half_angle": "1/3",
+        "inset_physical": "1/1000000000",
+        "core_charge": 1031040882,
+        "blocked_charge": 1031040882
+      },
+      {
+        "id": "r070-bottleneck-full-open-parent",
+        "center_physical": ["1915223443770787/1000000000000000", "695624205775549/1000000000000000"],
+        "half_angle": "350755760770591/1000000000000000",
+        "inset_physical": "0",
+        "core_charge": 999880603,
+        "blocked_charge": 999880603
+      }
+    ]
+  }
+}

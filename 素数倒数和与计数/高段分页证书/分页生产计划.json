@@ -1,0 +1,1439 @@
+{
+  "production_schema": "compact-family-v1",
+  "pages": 37,
+  "page_lanes": 131072,
+  "families": [
+    "P3",
+    "P4",
+    "P5",
+    "M2",
+    "M3",
+    "Square",
+    "Diagonal"
+  ],
+  "generator_sha256": "f539b8a489b079f654727d3e2509c32c04f8d51c41cbd0c28efa1fc20e6e192c",
+  "plan_builder_sha256": "f539b8a489b079f654727d3e2509c32c04f8d51c41cbd0c28efa1fc20e6e192c",
+  "generator_inputs": {
+    "generate_baseline_compact.py": "af5af93e0263ca68dbad39d77ce719c4be438c605ea1806d86e4174fe3a43e84",
+    "generate_baseline_split_groups.py": "370801dc6134b844e12eba76555e01dc65cc4b8c03eac39132e421b46a9cc959",
+    "generate_diagonal_groups.py": "f9891707f72434cae10a3d1c5434c49acbb3635303acc4e94c5913d441001bf2",
+    "generate_baseline_local_five.py": "3fa77e037c687746b0b5523b5255a6ab7a1edea49e548053366a71034b6d8bcf",
+    "generate_baseline_local_mixed.py": "8ae81489f30d0837dda5f36791fc5d0c4017fbdffebf994768ab7b76e791fe0d",
+    "refine_baseline_compact_groups.py": "78be42117f647f4e95d7e5d6a93bf71d88007402fefd5e79fe2f2b82a6ed0af5",
+    "freeze_square_stripes.py": "4a17434b6d8482d81005cb122c06614c3944c72c756fca78ff1ed0428d66fd2a",
+    "square_stripe_templates.py": "4a6af2dc3b446936ccc2a2461deab549aa7ef397f305de7bc2b66eed5d9ca3bc",
+    "compose_square_with_local_mixed.py": "293c56cfd787b17afbd16e95f1226142c14496466d10170247d9b7560c61d547",
+    "freeze_square_thin.py": "2f27bba5dc7d4becd986e5c8dab6424d408f350f882fc37af571a65382a4eaae",
+    "freeze_square_all_thin.py": "159d58a03202a23f3a7557d37043f1471d0dc9dd17e5fc4e185d9af3b08c6b2b",
+    "freeze_mixed_narrow26.py": "74955d3bb92b69bf1ef6f0c93342d3e9898ca3ed16b0b1d89c0b13c788207adc",
+    "freeze_mixed_narrow26_wide.py": "1ffdbd918f2919cd59c684ce2b296197b75fca720e8782b0c5c8f18f3296de67",
+    "freeze_mixed_narrow26_five.py": "b13a0955940f759509bee2d33a1f6aed82ee9779b207bde2cdca7ec71d6b80e7",
+    "inline:compose_rows": "f539b8a489b079f654727d3e2509c32c04f8d51c41cbd0c28efa1fc20e6e192c"
+  },
+  "topology": [
+    {
+      "module": "Q21StageBaselinePage",
+      "source": "residual/Q21StageBaselinePage.lean",
+      "source_sha256": "e176762cdfd6940cb3f986c7340678bfd03cd24e37252169ba3189ff651cc291",
+      "source_bytes": 16609,
+      "imports": [
+        "Q21StageBaselineShiftArithmetic",
+        "Q21StageBaselineFast256",
+        "Q21StageBaselineChecked",
+        "Q21StagePacketInput"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineShiftArithmetic": {
+          "source_sha256": "47e1e8c3e81ffe30a3dbf0f80eeefd0c950647b8385cb023e19a20fa42a67cb7",
+          "object_sha256": "0dfc4aa132257d3fc208c8fda36dd61c1702996f1f56f90566dd81a509cea6ad"
+        },
+        "Q21StageBaselineFast256": {
+          "source_sha256": "b9dd8a67fc33f8fbf0ab0f179935f0f0c35891f1e8692d3ae541d28ac97f245f",
+          "object_sha256": "11b846eb54b0715025fd1f6b714f2dd3ba1e87a70a3b22292e8c398358ace56f"
+        },
+        "Q21StageBaselineChecked": {
+          "source_sha256": "1bdc6e1e612f419f8c41b1e680b1541fe0cd6736b4aa4e4231ca35b514c871fa",
+          "object_sha256": "61a42b34d9a1a0fa00be6b1863f71c4a06282be3f952843b09969070ac2441e8"
+        },
+        "Q21StagePacketInput": {
+          "source_sha256": "7b59ea0cbe20a5bda77120ff14eccc07e8140ecc4383be38d742c7d0ab1c9732",
+          "object_sha256": "365809fa44e954f20b884efbc25d78099213a099d78c2b0f148779ba06950b76"
+        }
+      },
+      "numeric_declarations": 0,
+      "generic_object_sha256": "29fab295c8c5851c2d9856f62ba8e4e68aa2567b534e0ca632b78536d03c2c09"
+    },
+    {
+      "module": "Q21StageBaselinePageWire",
+      "source": "residual/Q21StageBaselinePageWire.lean",
+      "source_sha256": "1badfcaa93fbb6fccdb02602cad7b5b7f73f992731646b772f6c1e51b3ddd890",
+      "source_bytes": 2177,
+      "imports": [
+        "Q21StageBaselineProjection",
+        "Q21StagedHard",
+        "Q21ListMemo"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineProjection": {
+          "source_sha256": "e8a976f03d246d5b62c77caddcb49209faedfc1208c15bc9807614ffa5f52527",
+          "object_sha256": "063f24799f9227db883def7c25e7c555a5ac750140dbc1e94cdb0721bb582620"
+        },
+        "Q21StagedHard": {
+          "source_sha256": "76a1346a00a6a7e13584dffd6cba5ccdc002fa1edc13d2d970344cc8686ebd97",
+          "object_sha256": "623a34f14e24f1587869f05951ae06f3f85a69689e2725767e19c5e626625fc7"
+        },
+        "Q21ListMemo": {
+          "source_sha256": "a8535ce46b66cef505b475f7d1ad435fdecfafb0eb234780e7b753f388572b25",
+          "object_sha256": "ca71d32e7e21b7ff78de4cc7f7cd9760ce4ca693e0cae880083d5b80ec8bdb68"
+        }
+      },
+      "numeric_declarations": 0,
+      "generic_object_sha256": "33cfc0ec5975f5a371c2c055a1cdd54cbd6d4a005d1487dce8c62ced61510a95"
+    },
+    {
+      "module": "Q21StageBaselineP3Shard00",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineP3Shard00.lean",
+      "source_sha256": "d6be39859ce2303d973e80fe5c30110aae81d20fd46b4e1b9f4c0341304180d2",
+      "source_bytes": 729,
+      "imports": [
+        "Q21StageBaselineCompactSegments"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineCompactSegments": {
+          "source_sha256": "2c800040b2d3d22fd111302c8b1089ac8d575c924ecabbad5d79d06468b8e360",
+          "object_sha256": "6c3a9b2b243aff166b012b499ef07bb8cb59fa433c7ae56e5f2c6fc37d8ef9bf"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P3",
+          "first": 0,
+          "past": 8
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP3Shard08",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineP3Shard08.lean",
+      "source_sha256": "a1ec71ac50e9b713378a545f1c80380cab0d458aa4e355c6436756b2ada21fe7",
+      "source_bytes": 729,
+      "imports": [
+        "Q21StageBaselineCompactSegments"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineCompactSegments": {
+          "source_sha256": "2c800040b2d3d22fd111302c8b1089ac8d575c924ecabbad5d79d06468b8e360",
+          "object_sha256": "6c3a9b2b243aff166b012b499ef07bb8cb59fa433c7ae56e5f2c6fc37d8ef9bf"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P3",
+          "first": 8,
+          "past": 16
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP3Shard16",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineP3Shard16.lean",
+      "source_sha256": "837b9894d0f3356d5ab536c9b638f01142ce65b2b68d068d8f8d40b7050d3813",
+      "source_bytes": 730,
+      "imports": [
+        "Q21StageBaselineCompactSegments"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineCompactSegments": {
+          "source_sha256": "2c800040b2d3d22fd111302c8b1089ac8d575c924ecabbad5d79d06468b8e360",
+          "object_sha256": "6c3a9b2b243aff166b012b499ef07bb8cb59fa433c7ae56e5f2c6fc37d8ef9bf"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P3",
+          "first": 16,
+          "past": 24
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP3Shard24",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineP3Shard24.lean",
+      "source_sha256": "c9c87b054b89180e738528e2fbb27ddd2b2dd90829f10de939ba0d0c84212e76",
+      "source_bytes": 730,
+      "imports": [
+        "Q21StageBaselineCompactSegments"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineCompactSegments": {
+          "source_sha256": "2c800040b2d3d22fd111302c8b1089ac8d575c924ecabbad5d79d06468b8e360",
+          "object_sha256": "6c3a9b2b243aff166b012b499ef07bb8cb59fa433c7ae56e5f2c6fc37d8ef9bf"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P3",
+          "first": 24,
+          "past": 32
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP3Shard32",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineP3Shard32.lean",
+      "source_sha256": "bff6b23d9265d14aaef593363af76b28941226c33847cd6b3d7a5888b3fa9def",
+      "source_bytes": 730,
+      "imports": [
+        "Q21StageBaselineCompactSegments"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineCompactSegments": {
+          "source_sha256": "2c800040b2d3d22fd111302c8b1089ac8d575c924ecabbad5d79d06468b8e360",
+          "object_sha256": "6c3a9b2b243aff166b012b499ef07bb8cb59fa433c7ae56e5f2c6fc37d8ef9bf"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P3",
+          "first": 32,
+          "past": 37
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineBankP3",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineBankP3.lean",
+      "source_sha256": "7fee13c753e03dcc37eac852793bc36d3e26a0f51c841bedeceb153117d86911",
+      "source_bytes": 926,
+      "imports": [
+        "Q21StageBaselineP3Shard00",
+        "Q21StageBaselineP3Shard08",
+        "Q21StageBaselineP3Shard16",
+        "Q21StageBaselineP3Shard24",
+        "Q21StageBaselineP3Shard32"
+      ],
+      "external_bindings": {},
+      "numeric_declarations": 0
+    },
+    {
+      "module": "Q21StageBaselineP4Shard00",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineP4Shard00.lean",
+      "source_sha256": "c1f8780426f7dc1f7d2a741ea3ff99b5ab78558087b9134b78a027bd4f5d64e0",
+      "source_bytes": 876,
+      "imports": [
+        "Q21StageBaselineCompactFourBank"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineCompactFourBank": {
+          "source_sha256": "f65214519b39f868f8092d0c4ddef3b0345f8121abffae895ced733bd55954fa",
+          "object_sha256": "3f9c16d826e9fb0712bc59c1231932996b1399215981ec41f15e24dbc92e50f7"
+        }
+      },
+      "numeric_declarations": 2,
+      "covered_pages": [
+        {
+          "family": "P4",
+          "first": 0,
+          "past": 8
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP4Shard08",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineP4Shard08.lean",
+      "source_sha256": "e2b875cdb8f8c763cbaa8e5d0184c0622e71e64f344947e37cc6b5dd801c8280",
+      "source_bytes": 876,
+      "imports": [
+        "Q21StageBaselineCompactFourBank"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineCompactFourBank": {
+          "source_sha256": "f65214519b39f868f8092d0c4ddef3b0345f8121abffae895ced733bd55954fa",
+          "object_sha256": "3f9c16d826e9fb0712bc59c1231932996b1399215981ec41f15e24dbc92e50f7"
+        }
+      },
+      "numeric_declarations": 2,
+      "covered_pages": [
+        {
+          "family": "P4",
+          "first": 8,
+          "past": 16
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP4Shard16",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineP4Shard16.lean",
+      "source_sha256": "e4880764bad1a175c0e83b59b48dddb4fbb7fdfbbf0958ef1da464ce45bb5bd7",
+      "source_bytes": 878,
+      "imports": [
+        "Q21StageBaselineCompactFourBank"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineCompactFourBank": {
+          "source_sha256": "f65214519b39f868f8092d0c4ddef3b0345f8121abffae895ced733bd55954fa",
+          "object_sha256": "3f9c16d826e9fb0712bc59c1231932996b1399215981ec41f15e24dbc92e50f7"
+        }
+      },
+      "numeric_declarations": 2,
+      "covered_pages": [
+        {
+          "family": "P4",
+          "first": 16,
+          "past": 24
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP4Shard24",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineP4Shard24.lean",
+      "source_sha256": "a059c1078446aa49870594f7beef96da70f1899745019a277852b15dacd6edf8",
+      "source_bytes": 878,
+      "imports": [
+        "Q21StageBaselineCompactFourBank"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineCompactFourBank": {
+          "source_sha256": "f65214519b39f868f8092d0c4ddef3b0345f8121abffae895ced733bd55954fa",
+          "object_sha256": "3f9c16d826e9fb0712bc59c1231932996b1399215981ec41f15e24dbc92e50f7"
+        }
+      },
+      "numeric_declarations": 2,
+      "covered_pages": [
+        {
+          "family": "P4",
+          "first": 24,
+          "past": 32
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP4Shard32",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineP4Shard32.lean",
+      "source_sha256": "e8f4b4ca7e3f5c2eab866be26ee866c810bc9c729cff12a6cea86cd55f5ebcf3",
+      "source_bytes": 878,
+      "imports": [
+        "Q21StageBaselineCompactFourBank"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineCompactFourBank": {
+          "source_sha256": "f65214519b39f868f8092d0c4ddef3b0345f8121abffae895ced733bd55954fa",
+          "object_sha256": "3f9c16d826e9fb0712bc59c1231932996b1399215981ec41f15e24dbc92e50f7"
+        }
+      },
+      "numeric_declarations": 2,
+      "covered_pages": [
+        {
+          "family": "P4",
+          "first": 32,
+          "past": 37
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineBankP4",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineBankP4.lean",
+      "source_sha256": "3c0c79fbfe7cce132719958310d9ab132df823dad870163a42f3b29c8e56e882",
+      "source_bytes": 926,
+      "imports": [
+        "Q21StageBaselineP4Shard00",
+        "Q21StageBaselineP4Shard08",
+        "Q21StageBaselineP4Shard16",
+        "Q21StageBaselineP4Shard24",
+        "Q21StageBaselineP4Shard32"
+      ],
+      "external_bindings": {},
+      "numeric_declarations": 0
+    },
+    {
+      "module": "Q21StageBaselineP5Shard00",
+      "source": "residual/baseline-compact-v2/Q21StageBaselineP5Shard00.lean",
+      "source_sha256": "444dfbde3a116f19d00c756ca6d73926873dd949c84fd2e76bce32bd0aaaa8f3",
+      "source_bytes": 774,
+      "imports": [
+        "Q21StageBaselineLocalFive"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineLocalFive": {
+          "source_sha256": "5326cef939fa19fba17c4c8a7d9bb5046a09842ced5bc60dea0a72de17cd1cb7",
+          "object_sha256": "e0e07225c09e57b4d0284898d302dc7b491247df6e3ca820f809e8b942047461"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P5",
+          "first": 0,
+          "past": 4
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP5Shard04",
+      "source": "residual/baseline-compact-v2/Q21StageBaselineP5Shard04.lean",
+      "source_sha256": "ada193070191ff58b7a4bcbb91459a4cea8b3230994c8df12d40b281779a33f8",
+      "source_bytes": 774,
+      "imports": [
+        "Q21StageBaselineLocalFive"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineLocalFive": {
+          "source_sha256": "5326cef939fa19fba17c4c8a7d9bb5046a09842ced5bc60dea0a72de17cd1cb7",
+          "object_sha256": "e0e07225c09e57b4d0284898d302dc7b491247df6e3ca820f809e8b942047461"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P5",
+          "first": 4,
+          "past": 8
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP5Shard08",
+      "source": "residual/baseline-compact-v2/Q21StageBaselineP5Shard08.lean",
+      "source_sha256": "2a4b409c523a9bd8bf95b468e766be8fdf6a51a0005bb2fe0ba5204a1506aa28",
+      "source_bytes": 774,
+      "imports": [
+        "Q21StageBaselineLocalFive"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineLocalFive": {
+          "source_sha256": "5326cef939fa19fba17c4c8a7d9bb5046a09842ced5bc60dea0a72de17cd1cb7",
+          "object_sha256": "e0e07225c09e57b4d0284898d302dc7b491247df6e3ca820f809e8b942047461"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P5",
+          "first": 8,
+          "past": 12
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP5Shard12",
+      "source": "residual/baseline-compact-v2/Q21StageBaselineP5Shard12.lean",
+      "source_sha256": "469c6dbcaecd34159c02b21c5e350fce6488e43292f923b42bf0357c943d8435",
+      "source_bytes": 775,
+      "imports": [
+        "Q21StageBaselineLocalFive"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineLocalFive": {
+          "source_sha256": "5326cef939fa19fba17c4c8a7d9bb5046a09842ced5bc60dea0a72de17cd1cb7",
+          "object_sha256": "e0e07225c09e57b4d0284898d302dc7b491247df6e3ca820f809e8b942047461"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P5",
+          "first": 12,
+          "past": 16
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP5Shard16",
+      "source": "residual/baseline-compact-v2/Q21StageBaselineP5Shard16.lean",
+      "source_sha256": "1ee02f37dbb53f1772e4539a158c6f7d4851bc2af747284e142d6da061bee7f6",
+      "source_bytes": 775,
+      "imports": [
+        "Q21StageBaselineLocalFive"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineLocalFive": {
+          "source_sha256": "5326cef939fa19fba17c4c8a7d9bb5046a09842ced5bc60dea0a72de17cd1cb7",
+          "object_sha256": "e0e07225c09e57b4d0284898d302dc7b491247df6e3ca820f809e8b942047461"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P5",
+          "first": 16,
+          "past": 20
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP5Shard20",
+      "source": "residual/baseline-compact-v2/Q21StageBaselineP5Shard20.lean",
+      "source_sha256": "8aceecd898e5d8abb743470992c090c0c9bd8f3595219b9e6159cc088cad8d29",
+      "source_bytes": 775,
+      "imports": [
+        "Q21StageBaselineLocalFive"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineLocalFive": {
+          "source_sha256": "5326cef939fa19fba17c4c8a7d9bb5046a09842ced5bc60dea0a72de17cd1cb7",
+          "object_sha256": "e0e07225c09e57b4d0284898d302dc7b491247df6e3ca820f809e8b942047461"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P5",
+          "first": 20,
+          "past": 24
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP5Shard24",
+      "source": "residual/baseline-compact-v2/Q21StageBaselineP5Shard24.lean",
+      "source_sha256": "fc3551d7bd1fac9084cb45c524148c6059a3d090f055c176e9668de826c0f2b2",
+      "source_bytes": 775,
+      "imports": [
+        "Q21StageBaselineLocalFive"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineLocalFive": {
+          "source_sha256": "5326cef939fa19fba17c4c8a7d9bb5046a09842ced5bc60dea0a72de17cd1cb7",
+          "object_sha256": "e0e07225c09e57b4d0284898d302dc7b491247df6e3ca820f809e8b942047461"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P5",
+          "first": 24,
+          "past": 28
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP5Shard28",
+      "source": "residual/baseline-compact-v2/Q21StageBaselineP5Shard28.lean",
+      "source_sha256": "ea4ebc858167cda1c117a44aafd6bacc6b9c259fdf08c5b77f55ee9abaeaa201",
+      "source_bytes": 775,
+      "imports": [
+        "Q21StageBaselineLocalFive"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineLocalFive": {
+          "source_sha256": "5326cef939fa19fba17c4c8a7d9bb5046a09842ced5bc60dea0a72de17cd1cb7",
+          "object_sha256": "e0e07225c09e57b4d0284898d302dc7b491247df6e3ca820f809e8b942047461"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P5",
+          "first": 28,
+          "past": 32
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP5Shard32",
+      "source": "residual/baseline-compact-v2/Q21StageBaselineP5Shard32.lean",
+      "source_sha256": "0e118820cab9aef094bd36fd5280f569773e10bd733a58b54f659b4f2f4c09b4",
+      "source_bytes": 775,
+      "imports": [
+        "Q21StageBaselineLocalFive"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineLocalFive": {
+          "source_sha256": "5326cef939fa19fba17c4c8a7d9bb5046a09842ced5bc60dea0a72de17cd1cb7",
+          "object_sha256": "e0e07225c09e57b4d0284898d302dc7b491247df6e3ca820f809e8b942047461"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P5",
+          "first": 32,
+          "past": 36
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineP5Shard36",
+      "source": "residual/baseline-compact-v2/Q21StageBaselineP5Shard36.lean",
+      "source_sha256": "2180217f425ca5b5d522f8f80ab94727d5ae54ff86a4fff16238d3b38ff37748",
+      "source_bytes": 775,
+      "imports": [
+        "Q21StageBaselineLocalFive"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineLocalFive": {
+          "source_sha256": "5326cef939fa19fba17c4c8a7d9bb5046a09842ced5bc60dea0a72de17cd1cb7",
+          "object_sha256": "e0e07225c09e57b4d0284898d302dc7b491247df6e3ca820f809e8b942047461"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "P5",
+          "first": 36,
+          "past": 37
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineBankP5",
+      "source": "residual/baseline-compact-v2/Q21StageBaselineBankP5.lean",
+      "source_sha256": "0eca4f12aa926cf43d2aba613a2cbe14b3762d2e12bba03b95076b0a5f59e79b",
+      "source_bytes": 1555,
+      "imports": [
+        "Q21StageBaselineP5Shard00",
+        "Q21StageBaselineP5Shard04",
+        "Q21StageBaselineP5Shard08",
+        "Q21StageBaselineP5Shard12",
+        "Q21StageBaselineP5Shard16",
+        "Q21StageBaselineP5Shard20",
+        "Q21StageBaselineP5Shard24",
+        "Q21StageBaselineP5Shard28",
+        "Q21StageBaselineP5Shard32",
+        "Q21StageBaselineP5Shard36"
+      ],
+      "external_bindings": {},
+      "numeric_declarations": 0
+    },
+    {
+      "module": "Q21StageBaselineM2Low00",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2Low00.lean",
+      "source_sha256": "c0a065226d662de60e7430eda1f32e45cce4a12085b2ad8ab3524f8f4ece0fc3",
+      "source_bytes": 424,
+      "imports": [
+        "Q21StageM2Parts",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageM2Parts": {
+          "source_sha256": "2cb862653546b5af4bac11c75c725b497a6cb1cf0e9937d59e55b3b28021a290",
+          "object_sha256": "fb59fd1846ff3f4d34b62e02ddf5f2eff506ab617a0889ccb3aa7169264fee70"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineM2High00",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2High00.lean",
+      "source_sha256": "5d8856d66ede482f3b2cf2a451606f0d4bfc0e7b0ee2003fe56c2583bf1bdaea",
+      "source_bytes": 425,
+      "imports": [
+        "Q21StageM2Parts",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageM2Parts": {
+          "source_sha256": "2cb862653546b5af4bac11c75c725b497a6cb1cf0e9937d59e55b3b28021a290",
+          "object_sha256": "fb59fd1846ff3f4d34b62e02ddf5f2eff506ab617a0889ccb3aa7169264fee70"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineM2Shard00",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2Shard00.lean",
+      "source_sha256": "38866e9d10e0243cadad58bd47e0f302a6f335940503e6a126a3132f2f0913be",
+      "source_bytes": 559,
+      "imports": [
+        "Q21StageM2Shard",
+        "Q21StageBaselineM2Low00",
+        "Q21StageBaselineM2High00"
+      ],
+      "external_bindings": {
+        "Q21StageM2Shard": {
+          "source_sha256": "510017387fad65aad6e6111023d980fbd70bfe70e5ca1abbdf8b7b89607949ee",
+          "object_sha256": "f13384220e465d9dcf7efcd8bc55691780c0341e462b98f3450799feee8ec35f"
+        }
+      },
+      "numeric_declarations": 0,
+      "covered_pages": [
+        {
+          "family": "M2",
+          "first": 0,
+          "past": 8
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineM2Low08",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2Low08.lean",
+      "source_sha256": "601adc67660728eeb6c7b923a11b2634ff84d6e68e5894512115655cef345921",
+      "source_bytes": 425,
+      "imports": [
+        "Q21StageM2Parts",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageM2Parts": {
+          "source_sha256": "2cb862653546b5af4bac11c75c725b497a6cb1cf0e9937d59e55b3b28021a290",
+          "object_sha256": "fb59fd1846ff3f4d34b62e02ddf5f2eff506ab617a0889ccb3aa7169264fee70"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineM2High08",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2High08.lean",
+      "source_sha256": "db51d8b2511dbd154506dc2dd8229e7946d7c8994271a875f5306416a4b4f55c",
+      "source_bytes": 426,
+      "imports": [
+        "Q21StageM2Parts",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageM2Parts": {
+          "source_sha256": "2cb862653546b5af4bac11c75c725b497a6cb1cf0e9937d59e55b3b28021a290",
+          "object_sha256": "fb59fd1846ff3f4d34b62e02ddf5f2eff506ab617a0889ccb3aa7169264fee70"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineM2Shard08",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2Shard08.lean",
+      "source_sha256": "b3d0daabc454e7057a27ff46af183c26a54145e8db19393fbf3bb4d2ef946493",
+      "source_bytes": 559,
+      "imports": [
+        "Q21StageM2Shard",
+        "Q21StageBaselineM2Low08",
+        "Q21StageBaselineM2High08"
+      ],
+      "external_bindings": {
+        "Q21StageM2Shard": {
+          "source_sha256": "510017387fad65aad6e6111023d980fbd70bfe70e5ca1abbdf8b7b89607949ee",
+          "object_sha256": "f13384220e465d9dcf7efcd8bc55691780c0341e462b98f3450799feee8ec35f"
+        }
+      },
+      "numeric_declarations": 0,
+      "covered_pages": [
+        {
+          "family": "M2",
+          "first": 8,
+          "past": 16
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineM2Low16",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2Low16.lean",
+      "source_sha256": "8c61c56d605d6df1dbd93be4bd35f789b91950cf16b44446367e3f105950b654",
+      "source_bytes": 426,
+      "imports": [
+        "Q21StageM2Parts",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageM2Parts": {
+          "source_sha256": "2cb862653546b5af4bac11c75c725b497a6cb1cf0e9937d59e55b3b28021a290",
+          "object_sha256": "fb59fd1846ff3f4d34b62e02ddf5f2eff506ab617a0889ccb3aa7169264fee70"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineM2High16",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2High16.lean",
+      "source_sha256": "e79d8a81850d0067ae0436f7154995b730d6c8dd4be86dc72bddaa5e4d5db932",
+      "source_bytes": 427,
+      "imports": [
+        "Q21StageM2Parts",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageM2Parts": {
+          "source_sha256": "2cb862653546b5af4bac11c75c725b497a6cb1cf0e9937d59e55b3b28021a290",
+          "object_sha256": "fb59fd1846ff3f4d34b62e02ddf5f2eff506ab617a0889ccb3aa7169264fee70"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineM2Shard16",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2Shard16.lean",
+      "source_sha256": "41b2ea8888ff075b428b77eb04bc829d4e66d724898c8e469222b3a1d190e5e4",
+      "source_bytes": 561,
+      "imports": [
+        "Q21StageM2Shard",
+        "Q21StageBaselineM2Low16",
+        "Q21StageBaselineM2High16"
+      ],
+      "external_bindings": {
+        "Q21StageM2Shard": {
+          "source_sha256": "510017387fad65aad6e6111023d980fbd70bfe70e5ca1abbdf8b7b89607949ee",
+          "object_sha256": "f13384220e465d9dcf7efcd8bc55691780c0341e462b98f3450799feee8ec35f"
+        }
+      },
+      "numeric_declarations": 0,
+      "covered_pages": [
+        {
+          "family": "M2",
+          "first": 16,
+          "past": 24
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineM2Low24",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2Low24.lean",
+      "source_sha256": "7b1e64902966dd8f2e78eb610d0f718bae6f02e9eb2064e11c41b1d39240926f",
+      "source_bytes": 426,
+      "imports": [
+        "Q21StageM2Parts",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageM2Parts": {
+          "source_sha256": "2cb862653546b5af4bac11c75c725b497a6cb1cf0e9937d59e55b3b28021a290",
+          "object_sha256": "fb59fd1846ff3f4d34b62e02ddf5f2eff506ab617a0889ccb3aa7169264fee70"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineM2High24",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2High24.lean",
+      "source_sha256": "9bf34f8ca2b6790aee70d098096a5be8740aca77c590b9bc3ddd2e05eb9af7f8",
+      "source_bytes": 427,
+      "imports": [
+        "Q21StageM2Parts",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageM2Parts": {
+          "source_sha256": "2cb862653546b5af4bac11c75c725b497a6cb1cf0e9937d59e55b3b28021a290",
+          "object_sha256": "fb59fd1846ff3f4d34b62e02ddf5f2eff506ab617a0889ccb3aa7169264fee70"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineM2Shard24",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2Shard24.lean",
+      "source_sha256": "690aaf43668649e80d0b481bc0a037d31f2416e327ea03f03a8a509819279c72",
+      "source_bytes": 561,
+      "imports": [
+        "Q21StageM2Shard",
+        "Q21StageBaselineM2Low24",
+        "Q21StageBaselineM2High24"
+      ],
+      "external_bindings": {
+        "Q21StageM2Shard": {
+          "source_sha256": "510017387fad65aad6e6111023d980fbd70bfe70e5ca1abbdf8b7b89607949ee",
+          "object_sha256": "f13384220e465d9dcf7efcd8bc55691780c0341e462b98f3450799feee8ec35f"
+        }
+      },
+      "numeric_declarations": 0,
+      "covered_pages": [
+        {
+          "family": "M2",
+          "first": 24,
+          "past": 32
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineM2Low32",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2Low32.lean",
+      "source_sha256": "6e1fcafcf3cab4833af297eb1a0ea36f2345a2ea19fba780a3acaf663b3b0d21",
+      "source_bytes": 426,
+      "imports": [
+        "Q21StageM2Parts",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageM2Parts": {
+          "source_sha256": "2cb862653546b5af4bac11c75c725b497a6cb1cf0e9937d59e55b3b28021a290",
+          "object_sha256": "fb59fd1846ff3f4d34b62e02ddf5f2eff506ab617a0889ccb3aa7169264fee70"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineM2High32",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2High32.lean",
+      "source_sha256": "8b5bd7d8e0cd8c32905cb93b4021850c907a7e4ec89d76c62957971e8b8ba1cf",
+      "source_bytes": 427,
+      "imports": [
+        "Q21StageM2Parts",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageM2Parts": {
+          "source_sha256": "2cb862653546b5af4bac11c75c725b497a6cb1cf0e9937d59e55b3b28021a290",
+          "object_sha256": "fb59fd1846ff3f4d34b62e02ddf5f2eff506ab617a0889ccb3aa7169264fee70"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineM2Shard32",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineM2Shard32.lean",
+      "source_sha256": "e974443d73cbd61816a8c5a671ee37411ec6909b0b1cdaf09b94154b6e03a50e",
+      "source_bytes": 561,
+      "imports": [
+        "Q21StageM2Shard",
+        "Q21StageBaselineM2Low32",
+        "Q21StageBaselineM2High32"
+      ],
+      "external_bindings": {
+        "Q21StageM2Shard": {
+          "source_sha256": "510017387fad65aad6e6111023d980fbd70bfe70e5ca1abbdf8b7b89607949ee",
+          "object_sha256": "f13384220e465d9dcf7efcd8bc55691780c0341e462b98f3450799feee8ec35f"
+        }
+      },
+      "numeric_declarations": 0,
+      "covered_pages": [
+        {
+          "family": "M2",
+          "first": 32,
+          "past": 37
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineBankM2",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineBankM2.lean",
+      "source_sha256": "d3c36a82ae30b8847a9c24810df86e1bd0c31085b5ac8c63503336083b64215e",
+      "source_bytes": 966,
+      "imports": [
+        "Q21StageBaselineM2Shard00",
+        "Q21StageBaselineM2Shard08",
+        "Q21StageBaselineM2Shard16",
+        "Q21StageBaselineM2Shard24",
+        "Q21StageBaselineM2Shard32"
+      ],
+      "external_bindings": {},
+      "numeric_declarations": 0
+    },
+    {
+      "module": "Q21StageBaselineM3Narrow26Group00",
+      "source": "residual/baseline-m3-narrow26-five/Q21StageBaselineM3Narrow26Group00.lean",
+      "source_sha256": "2365a166b6f649fd0c8672ad0ff81f3dbe9aa2741b59ce1256dfc2eace109d8a",
+      "source_bytes": 926,
+      "imports": [
+        "Q21StageBaselineMixedNarrow",
+        "Q21StageBaselineRowBench"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineMixedNarrow": {
+          "source_sha256": "1589c2a664a78b0c24c1439712b22951f5b49c33c1a9859f05f886846a469f47",
+          "object_sha256": "d2384cd15e728cbc207e55637ec8c23e22ebd3a689a5ab323c46f0eb454c9933"
+        },
+        "Q21StageBaselineRowBench": {
+          "source_sha256": "963a935b0c48ac34e01795258407048032b8d55b88a7f9f18933d1f38683ad21",
+          "object_sha256": "fe690400fd3b80277a427e1be44fff19b9b0341f83619673dd57cba2c601d3e5"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "M3",
+          "first": 0,
+          "past": 8
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineM3Narrow26Group08",
+      "source": "residual/baseline-m3-narrow26-five/Q21StageBaselineM3Narrow26Group08.lean",
+      "source_sha256": "52027a6d16232a891202fc75e27499fbc68f3280e037efccd9f295bb996c3b71",
+      "source_bytes": 926,
+      "imports": [
+        "Q21StageBaselineMixedNarrow",
+        "Q21StageBaselineRowBench"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineMixedNarrow": {
+          "source_sha256": "1589c2a664a78b0c24c1439712b22951f5b49c33c1a9859f05f886846a469f47",
+          "object_sha256": "d2384cd15e728cbc207e55637ec8c23e22ebd3a689a5ab323c46f0eb454c9933"
+        },
+        "Q21StageBaselineRowBench": {
+          "source_sha256": "963a935b0c48ac34e01795258407048032b8d55b88a7f9f18933d1f38683ad21",
+          "object_sha256": "fe690400fd3b80277a427e1be44fff19b9b0341f83619673dd57cba2c601d3e5"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "M3",
+          "first": 8,
+          "past": 16
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineM3Narrow26Group16",
+      "source": "residual/baseline-m3-narrow26-five/Q21StageBaselineM3Narrow26Group16.lean",
+      "source_sha256": "1b46f4b03fb2f36e972b2131455439e7ca81263c7dcdde6a1c57920778ffbd91",
+      "source_bytes": 927,
+      "imports": [
+        "Q21StageBaselineMixedNarrow",
+        "Q21StageBaselineRowBench"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineMixedNarrow": {
+          "source_sha256": "1589c2a664a78b0c24c1439712b22951f5b49c33c1a9859f05f886846a469f47",
+          "object_sha256": "d2384cd15e728cbc207e55637ec8c23e22ebd3a689a5ab323c46f0eb454c9933"
+        },
+        "Q21StageBaselineRowBench": {
+          "source_sha256": "963a935b0c48ac34e01795258407048032b8d55b88a7f9f18933d1f38683ad21",
+          "object_sha256": "fe690400fd3b80277a427e1be44fff19b9b0341f83619673dd57cba2c601d3e5"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "M3",
+          "first": 16,
+          "past": 24
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineM3Narrow26Late24Eight",
+      "source": "residual/baseline-m3-narrow26-wide/Q21StageBaselineM3Narrow26Late24Eight.lean",
+      "source_sha256": "f883026cd94aaf7626a763af9e0b3ebc0dac98b15f488845f9793365683bcf70",
+      "source_bytes": 939,
+      "imports": [
+        "Q21StageBaselineMixedNarrow",
+        "Q21StageBaselineRowBench"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineMixedNarrow": {
+          "source_sha256": "1589c2a664a78b0c24c1439712b22951f5b49c33c1a9859f05f886846a469f47",
+          "object_sha256": "d2384cd15e728cbc207e55637ec8c23e22ebd3a689a5ab323c46f0eb454c9933"
+        },
+        "Q21StageBaselineRowBench": {
+          "source_sha256": "963a935b0c48ac34e01795258407048032b8d55b88a7f9f18933d1f38683ad21",
+          "object_sha256": "fe690400fd3b80277a427e1be44fff19b9b0341f83619673dd57cba2c601d3e5"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "M3",
+          "first": 24,
+          "past": 32
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineM3Narrow26Group32",
+      "source": "residual/baseline-m3-narrow26-five/Q21StageBaselineM3Narrow26Group32.lean",
+      "source_sha256": "a321faa4a36c907d973c893117dc8ebc5b56be8a0dbf75a4e6b623d6054d3e76",
+      "source_bytes": 927,
+      "imports": [
+        "Q21StageBaselineMixedNarrow",
+        "Q21StageBaselineRowBench"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineMixedNarrow": {
+          "source_sha256": "1589c2a664a78b0c24c1439712b22951f5b49c33c1a9859f05f886846a469f47",
+          "object_sha256": "d2384cd15e728cbc207e55637ec8c23e22ebd3a689a5ab323c46f0eb454c9933"
+        },
+        "Q21StageBaselineRowBench": {
+          "source_sha256": "963a935b0c48ac34e01795258407048032b8d55b88a7f9f18933d1f38683ad21",
+          "object_sha256": "fe690400fd3b80277a427e1be44fff19b9b0341f83619673dd57cba2c601d3e5"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "M3",
+          "first": 32,
+          "past": 37
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineBankM3",
+      "source": "residual/baseline-m3-narrow26-five/Q21StageBaselineBankM3.lean",
+      "source_sha256": "52a5fc6de3a0114a6be40c4ffa487ddef6c510e1763fb6708d3a4fc2ea5e10f6",
+      "source_bytes": 1098,
+      "imports": [
+        "Q21StageBaselineM3Narrow26Group00",
+        "Q21StageBaselineM3Narrow26Group08",
+        "Q21StageBaselineM3Narrow26Group16",
+        "Q21StageBaselineM3Narrow26Late24Eight",
+        "Q21StageBaselineM3Narrow26Group32"
+      ],
+      "external_bindings": {},
+      "numeric_declarations": 0
+    },
+    {
+      "module": "Q21StageBaselineSquareScalars",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineSquareScalars.lean",
+      "source_sha256": "b28a219c20f0068f285f760a2c7c3439f002d2df4d32f3f83e7856224508f893",
+      "source_bytes": 391,
+      "imports": [
+        "Q21StageSquareBankCombine"
+      ],
+      "external_bindings": {
+        "Q21StageSquareBankCombine": {
+          "source_sha256": "1fa5f8646ad37420aa1b0b803d4ad7715382439ce4655798cc6107c46f8a244a",
+          "object_sha256": "a3c898f060440eaa7645a05a6e56a90a3dca215541146c1385a1f8410f82beb8"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineSquareAllThinA00",
+      "source": "residual/square-whole19-draft/Q21StageBaselineSquareAllThinA00.lean",
+      "source_sha256": "0a336df55b3382c4b220dbabbd996f9ce9121e7fb7b2032dc66856f82e666a08",
+      "source_bytes": 446,
+      "imports": [
+        "Q21StageSquareThinInput",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageSquareThinInput": {
+          "source_sha256": "d58c2f96f53cab6049b47f790371c51201171be2b206b1c9532fbba25a12e1b7",
+          "object_sha256": "f56ad60a4b0857ba0b6ba1347f9e860b9e5ad265ac86b73cb7a9a17ff8a5d97f"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineSquareAllThinB00",
+      "source": "residual/square-whole19-draft/Q21StageBaselineSquareAllThinB00.lean",
+      "source_sha256": "3c8e829a8dd3ade221bc7fecc07045939db2511fbc7b49619644d4cbe35500c2",
+      "source_bytes": 452,
+      "imports": [
+        "Q21StageSquareThinInput",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageSquareThinInput": {
+          "source_sha256": "d58c2f96f53cab6049b47f790371c51201171be2b206b1c9532fbba25a12e1b7",
+          "object_sha256": "f56ad60a4b0857ba0b6ba1347f9e860b9e5ad265ac86b73cb7a9a17ff8a5d97f"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineSquareAllThinC00",
+      "source": "residual/square-whole19-draft/Q21StageBaselineSquareAllThinC00.lean",
+      "source_sha256": "4be55565bcb61a9129eff32decf115c96b8ccecfb206fcb99c75719d7a98fd75",
+      "source_bytes": 452,
+      "imports": [
+        "Q21StageSquareThinInput",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageSquareThinInput": {
+          "source_sha256": "d58c2f96f53cab6049b47f790371c51201171be2b206b1c9532fbba25a12e1b7",
+          "object_sha256": "f56ad60a4b0857ba0b6ba1347f9e860b9e5ad265ac86b73cb7a9a17ff8a5d97f"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineSquareAllThinD00",
+      "source": "residual/square-whole19-draft/Q21StageBaselineSquareAllThinD00.lean",
+      "source_sha256": "78b26811ad8dac7468f685650169dec8afdca7f35dd5f772196492950e4eeaee",
+      "source_bytes": 452,
+      "imports": [
+        "Q21StageSquareThinInput",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageSquareThinInput": {
+          "source_sha256": "d58c2f96f53cab6049b47f790371c51201171be2b206b1c9532fbba25a12e1b7",
+          "object_sha256": "f56ad60a4b0857ba0b6ba1347f9e860b9e5ad265ac86b73cb7a9a17ff8a5d97f"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineSquareAllThinE00",
+      "source": "residual/square-whole19-draft/Q21StageBaselineSquareAllThinE00.lean",
+      "source_sha256": "0d2993d530bc228088ff34fc2576bd6c30d5c25df36ea0e42d6c11c97cfe5e30",
+      "source_bytes": 452,
+      "imports": [
+        "Q21StageSquareThinInput",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageSquareThinInput": {
+          "source_sha256": "d58c2f96f53cab6049b47f790371c51201171be2b206b1c9532fbba25a12e1b7",
+          "object_sha256": "f56ad60a4b0857ba0b6ba1347f9e860b9e5ad265ac86b73cb7a9a17ff8a5d97f"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineSquareAllHigh00",
+      "source": "residual/square-whole19-draft/Q21StageBaselineSquareAllHigh00.lean",
+      "source_sha256": "8f5464da5d669d394b5a7019df2b641802578b100f9c72cee616b0039413e2be",
+      "source_bytes": 451,
+      "imports": [
+        "Q21StageSquareRangeInput",
+        "Q21StageBaselineNativeCursorBank"
+      ],
+      "external_bindings": {
+        "Q21StageSquareRangeInput": {
+          "source_sha256": "f9e5c0feaa52a14beeda578d439edee5ef334f088ee2feeb7f96b26ed23eba31",
+          "object_sha256": "e300aadec3b003d3cffab1c07e9e95293f9d993360a30cef65769ea7aad55f8b"
+        },
+        "Q21StageBaselineNativeCursorBank": {
+          "source_sha256": "bd2f75bbbb01765d1b82374c9e9fb16c0af6766de6c0603d19f548382e7cf983",
+          "object_sha256": "ee30b4a5886a4592e21732384ff550c6ab9960ae81cc056cff7452d8d993ab0a"
+        }
+      },
+      "numeric_declarations": 1
+    },
+    {
+      "module": "Q21StageBaselineSquareShard00",
+      "source": "residual/square-whole19-draft/Q21StageBaselineSquareShard00.lean",
+      "source_sha256": "5bba80e6e40791911ef972affd5d54677fd58f4d122998e801569253c22ff2eb",
+      "source_bytes": 1277,
+      "imports": [
+        "Q21StageSquareThinShard",
+        "Q21StageBaselineSquareScalars",
+        "Q21StageBaselineSquareAllThinA00",
+        "Q21StageBaselineSquareAllThinB00",
+        "Q21StageBaselineSquareAllThinC00",
+        "Q21StageBaselineSquareAllThinD00",
+        "Q21StageBaselineSquareAllThinE00",
+        "Q21StageBaselineSquareAllHigh00"
+      ],
+      "external_bindings": {
+        "Q21StageSquareThinShard": {
+          "source_sha256": "bb427deebc96f97fb30fd12fe6507d9aaf297eb998ab7d940fccc0e92ac22fe4",
+          "object_sha256": "fd3393bc0116c0928420143d9bf6b5593067887da880eab30781ceea39e95d0f"
+        }
+      },
+      "numeric_declarations": 0,
+      "covered_pages": [
+        {
+          "family": "Square",
+          "first": 0,
+          "past": 37
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineBankSquare",
+      "source": "residual/square-whole19-draft/Q21StageBaselineBankSquare.lean",
+      "source_sha256": "acd64a92123763ed7a024d417c74880fcac977b75efdc4048279f3f3766274c1",
+      "source_bytes": 455,
+      "imports": [
+        "Q21StageBaselineSquareShard00"
+      ],
+      "external_bindings": {},
+      "numeric_declarations": 0
+    },
+    {
+      "module": "Q21StageBaselineDiagonalShard00",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineDiagonalShard00.lean",
+      "source_sha256": "6a9cff7cdc91735c8e1acaf84b5ae7f53c8fb4908a53db69c26d2b301ae00fba",
+      "source_bytes": 664,
+      "imports": [
+        "Q21StageBaselineDiagonalSegments"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineDiagonalSegments": {
+          "source_sha256": "a397a70040cca0f88f85d8c95d189b0e66dfa08d0d2f320730f573f5a8d42400",
+          "object_sha256": "bf96423fd907472f5cda00757e9be837dc59a0df107d01c8b36b827d47be7cfa"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "Diagonal",
+          "first": 0,
+          "past": 8
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineDiagonalShard08",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineDiagonalShard08.lean",
+      "source_sha256": "4594841af78a90bc8a3eb1d4e8f5e7a351792b7a63970e73a45868c2a7f0462b",
+      "source_bytes": 664,
+      "imports": [
+        "Q21StageBaselineDiagonalSegments"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineDiagonalSegments": {
+          "source_sha256": "a397a70040cca0f88f85d8c95d189b0e66dfa08d0d2f320730f573f5a8d42400",
+          "object_sha256": "bf96423fd907472f5cda00757e9be837dc59a0df107d01c8b36b827d47be7cfa"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "Diagonal",
+          "first": 8,
+          "past": 16
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineDiagonalShard16",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineDiagonalShard16.lean",
+      "source_sha256": "018dc73719223d3cf07abf4e536bc7686da9598deae9ae2dbe47958e9893976f",
+      "source_bytes": 665,
+      "imports": [
+        "Q21StageBaselineDiagonalSegments"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineDiagonalSegments": {
+          "source_sha256": "a397a70040cca0f88f85d8c95d189b0e66dfa08d0d2f320730f573f5a8d42400",
+          "object_sha256": "bf96423fd907472f5cda00757e9be837dc59a0df107d01c8b36b827d47be7cfa"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "Diagonal",
+          "first": 16,
+          "past": 24
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineDiagonalShard24",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineDiagonalShard24.lean",
+      "source_sha256": "2ac2cfe16d470cc3ece4037321bfa174a119e6286ea87fea6f146433692c61b7",
+      "source_bytes": 665,
+      "imports": [
+        "Q21StageBaselineDiagonalSegments"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineDiagonalSegments": {
+          "source_sha256": "a397a70040cca0f88f85d8c95d189b0e66dfa08d0d2f320730f573f5a8d42400",
+          "object_sha256": "bf96423fd907472f5cda00757e9be837dc59a0df107d01c8b36b827d47be7cfa"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "Diagonal",
+          "first": 24,
+          "past": 32
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineDiagonalShard32",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineDiagonalShard32.lean",
+      "source_sha256": "440e3a5040aaf827412b0ab8113d9e5e98037b1103abc30ab800ea5714992e15",
+      "source_bytes": 665,
+      "imports": [
+        "Q21StageBaselineDiagonalSegments"
+      ],
+      "external_bindings": {
+        "Q21StageBaselineDiagonalSegments": {
+          "source_sha256": "a397a70040cca0f88f85d8c95d189b0e66dfa08d0d2f320730f573f5a8d42400",
+          "object_sha256": "bf96423fd907472f5cda00757e9be837dc59a0df107d01c8b36b827d47be7cfa"
+        }
+      },
+      "numeric_declarations": 1,
+      "covered_pages": [
+        {
+          "family": "Diagonal",
+          "first": 32,
+          "past": 37
+        }
+      ]
+    },
+    {
+      "module": "Q21StageBaselineBankDiagonal",
+      "source": "residual/baseline-compact-v1/Q21StageBaselineBankDiagonal.lean",
+      "source_sha256": "803a9bab948aa707004d2d205b61b0e35f486783b7fc19758d33f55009e3e7c6",
+      "source_bytes": 1071,
+      "imports": [
+        "Q21StageBaselineDiagonalShard00",
+        "Q21StageBaselineDiagonalShard08",
+        "Q21StageBaselineDiagonalShard16",
+        "Q21StageBaselineDiagonalShard24",
+        "Q21StageBaselineDiagonalShard32"
+      ],
+      "external_bindings": {},
+      "numeric_declarations": 0
+    },
+    {
+      "module": "Q21StageBaselineGroundSplit",
+      "source": "residual/Q21StageBaselineGroundSplit.lean",
+      "source_sha256": "d667cd2fe4da34311a5267f36d34bd389135d3e51053185c00fd8c7b929b5bf2",
+      "source_bytes": 2487,
+      "imports": [
+        "Q21StageBaselineBankP3",
+        "Q21StageBaselineBankP4",
+        "Q21StageBaselineBankP5",
+        "Q21StageBaselineBankM2",
+        "Q21StageBaselineBankM3",
+        "Q21StageBaselineBankSquare",
+        "Q21StageBaselineBankDiagonal"
+      ],
+      "external_bindings": {},
+      "numeric_declarations": 0
+    }
+  ]
+}

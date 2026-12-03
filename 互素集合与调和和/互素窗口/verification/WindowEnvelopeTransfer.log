@@ -1,0 +1,1 @@
+'Erdos1210Transfer.parent_of_window_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]

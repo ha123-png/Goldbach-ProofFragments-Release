@@ -1,0 +1,78 @@
+module
+
+public import DivisorGrowthOriginalSection
+public import UnitDivisorEnergyEnvelope
+public import UniformProperPowerBudget
+public import VaughanLongPrimeEnergy
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+public section
+
+open Filter Finset MeasureTheory
+
+namespace Goldbach.PrivateResearch
+
+/-- One continuous error bound for all coprimality filters, including when
+the modulus is chosen separately at each frequency. -/
+theorem eventually_uniform_typeII_prime_replacement {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop,
+      let U := ⌊(n : ℝ)^(1/40 : ℝ)⌋₊
+      let V := ⌊(n : ℝ)^(21/40 : ℝ)⌋₊
+      ∃ E : ℝ → ℝ, Continuous E ∧ (∀ t, 0 ≤ E t) ∧
+        (∀ t (q : ℕ), 0 < q → q ≤ n →
+          let I := (range (n+1)).filter (fun k => k.Coprime q)
+          ‖residualPolynomial I (fun k => (typeIILongCoeff U V k ArithmeticFunction.vonMangoldt : ℂ)) t -
+            residualPolynomial I (fun k => (typeIILongCoeff U V k primeOnlyLog : ℂ)) t‖^2 ≤ E t) ∧
+        (∫ t in (0 : ℝ)..1, E t) ≤ ε * n / (1 + Real.log n)^2 := by
+  obtain ⟨C,hC,htau⟩ := QuarticEqualGapDivisors.card_divisors_le_rpow (show (0 : ℝ) < 1/64 by norm_num)
+  filter_upwards [eventually_ge_atTop (1 : ℕ), eventually_divisor_properPower_budget hC hε] with n hn hBudget
+  let U := ⌊(n : ℝ)^(1/40 : ℝ)⌋₊
+  let V := ⌊(n : ℝ)^(21/40 : ℝ)⌋₊
+  let c (k : ℕ) : ℂ := vaughanProperPowerCoeff U V k
+  let B := C * (n : ℝ)^(1/64 : ℝ)
+  obtain ⟨hu,huv⟩ := properPower_cutoffs hn
+  have hB : 0 ≤ B := mul_nonneg hC.le (Real.rpow_nonneg (Nat.cast_nonneg _) _)
+  have hd {k : ℕ} (hk : 0 < k) (hkn : k ≤ n) : (k.divisors.card : ℝ) ≤ B :=
+    (htau k hk.ne').trans (mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow (Nat.cast_nonneg _) (Nat.cast_le.mpr hkn) (by norm_num)) hC.le)
+  have hz : c 0 = 0 := by
+    have h := abs_vaughanProperPowerCoeff_le U V 0 hu
+    have h' : vaughanProperPowerCoeff U V 0 = 0 := by simpa using h
+    simp only [c,h',Complex.ofReal_zero]
+  refine ⟨unitDivisorEnergyEnvelope n n B c, ?_, ?_, ?_, ?_⟩
+  · change Continuous (fun t => unitDivisorEnergyEnvelope n n B c t)
+    simp_rw [unitDivisorEnergyEnvelope_eq_sum, residualPolynomial_eq_sum]
+    fun_prop
+  · intro t
+    rw [unitDivisorEnergyEnvelope_eq_sum]
+    exact mul_nonneg hB (sum_nonneg (fun _ _ => sq_nonneg _))
+  · intro t q hq hqn
+    let I := (range (n+1)).filter (fun k => k.Coprime q)
+    have h : residualPolynomial I (fun k => (typeIILongCoeff U V k ArithmeticFunction.vonMangoldt : ℂ)) t -
+        residualPolynomial I (fun k => (typeIILongCoeff U V k primeOnlyLog : ℂ)) t = residualPolynomial I c t := by
+      simp only [residualPolynomial_eq_sum, ← sum_sub_distrib]
+      apply sum_congr rfl
+      intro k _
+      rw [← sub_mul, ← Complex.ofReal_sub, longCoeff_sub_prime]
+    change ‖residualPolynomial I (fun k => (typeIILongCoeff U V k ArithmeticFunction.vonMangoldt : ℂ)) t -
+      residualPolynomial I (fun k => (typeIILongCoeff U V k primeOnlyLog : ℂ)) t‖^2 ≤ _
+    rw [h]
+    exact coprime_polynomial_norm_sq_le_unitDivisorEnergyEnvelope n n hq hqn (hd hq hqn) c t
+  · have hEnergy := integral_unitDivisorEnergyEnvelope_le n n hB (D := B)
+        (fun k hk => hd (mem_Icc.mp hk).1 (mem_Icc.mp hk).2) c hz
+    have hSum : (∑ k ∈ range (n+1), ‖c k‖^2) ≤
+        (n : ℝ) * (1 + Real.log n)^3 / (U : ℝ)^5 := by
+      simp only [c, Complex.norm_real, Real.norm_eq_abs, sq_abs]
+      rw [← typeIILong_proper_power_parseval]
+      exact typeIILong_prime_replacement_bound n U V hu huv
+    calc
+      _ ≤ _ := hEnergy
+      _ = B^2 * _ := by rw [sq]
+      _ ≤ B^2 * _ := mul_le_mul_of_nonneg_left hSum (sq_nonneg _)
+      _ ≤ _ := hBudget
+
+end Goldbach.PrivateResearch
+
+#print axioms Goldbach.PrivateResearch.eventually_uniform_typeII_prime_replacement

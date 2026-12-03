@@ -1,0 +1,33 @@
+{
+  "GlobalResidualBatchedRowsSound": {
+    "source_sha256": "0f9c54eb3cb19df9740ff056c2e0cc1487bb613ca283161198735e3aa8c18474",
+    "wall_seconds": 12.664,
+    "peak_working_set_bytes": 1471774720,
+    "exit_code": 0
+  },
+  "GlobalResidualBatchedRowsCollect": {
+    "source_sha256": "487e28138ed2756aed7097380fff3bf1b6fb3819bcd5a6246695172faf5e7739",
+    "wall_seconds": 15.261,
+    "peak_working_set_bytes": 1468911616,
+    "exit_code": 0
+  },
+  "GlobalResidualBatchedRowsKernel": {
+    "source_sha256": "0724b2cc684a88c549f7aaaeb7e65bf9cd08b35ce610f80404e7ded2025a22bb",
+    "wall_seconds": 12.217,
+    "peak_working_set_bytes": 2016313344,
+    "exit_code": 0
+  },
+  "sample_75000": {
+    "number_of_rows": 22,
+    "summary": 388472354,
+    "kernel_seconds": 3.98
+  },
+  "repeated_sample_75449_native_median_ms": {
+    "per_row": 1.164,
+    "two": 1.778,
+    "four": 2.948,
+    "eight": 5.355,
+    "eleven": 7.556,
+    "twenty_two": 14.791
+  }
+}

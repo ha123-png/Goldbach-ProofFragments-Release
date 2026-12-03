@@ -1,0 +1,351 @@
+{
+  "input_sha256": {
+    "conflict_certificate.json": "fe6a8bd72946f2e11a021f917a9062dbbb73749083943a52a33cac4599922fdf",
+    "wall_rule_obstruction.json": "624331c95b4fb2dc2b8ac06d3436630118f51aa410af22a3d396b3d91fdf82d2"
+  },
+  "indices": "zero based",
+  "boxes": 374,
+  "packing_upper_bound_in_union": 13,
+  "uniform_closed_box_radius": "174322459/1000000000000",
+  "within_clique_distinct_pairs": 5819,
+  "same_box_pairs": 374,
+  "worst_unperturbed_edge": {
+    "pair": [
+      265,
+      346
+    ],
+    "half_support": "4183/3973",
+    "absolute_projections": [
+      "144062879/137000000",
+      "7927249/137000000",
+      "5083103/29000000",
+      "30115223/29000000"
+    ],
+    "nominal_minimum_gap": "5176509/3973000000",
+    "error_coefficient": "3737103/500000",
+    "strict_radius_limit": "1725503/9898340146",
+    "remaining_gap_lower_bound": "8596291479/1986500000000000000000"
+  },
+  "worst_radius_edge": {
+    "pair": [
+      265,
+      346
+    ],
+    "half_support": "4183/3973",
+    "absolute_projections": [
+      "144062879/137000000",
+      "7927249/137000000",
+      "5083103/29000000",
+      "30115223/29000000"
+    ],
+    "nominal_minimum_gap": "5176509/3973000000",
+    "error_coefficient": "3737103/500000",
+    "strict_radius_limit": "1725503/9898340146",
+    "remaining_gap_lower_bound": "8596291479/1986500000000000000000"
+  },
+  "worst_perturbed_edge": {
+    "pair": [
+      265,
+      346
+    ],
+    "half_support": "4183/3973",
+    "absolute_projections": [
+      "144062879/137000000",
+      "7927249/137000000",
+      "5083103/29000000",
+      "30115223/29000000"
+    ],
+    "nominal_minimum_gap": "5176509/3973000000",
+    "error_coefficient": "3737103/500000",
+    "strict_radius_limit": "1725503/9898340146",
+    "remaining_gap_lower_bound": "8596291479/1986500000000000000000"
+  },
+  "per_clique": [
+    {
+      "clique": 0,
+      "box_count": 26,
+      "pair_count_with_diagonal": 351,
+      "worst_radius_edge": {
+        "pair": [
+          1,
+          56
+        ],
+        "half_support": "6/5",
+        "absolute_projections": [
+          "937/1000",
+          "92/125",
+          "1489/1250",
+          "133/5000"
+        ],
+        "nominal_minimum_gap": "11/1250",
+        "error_coefficient": "7673/1000",
+        "strict_radius_limit": "44/38365",
+        "remaining_gap_lower_bound": "7462423772093/1000000000000000"
+      }
+    },
+    {
+      "clique": 1,
+      "box_count": 34,
+      "pair_count_with_diagonal": 595,
+      "worst_radius_edge": {
+        "pair": [
+          294,
+          341
+        ],
+        "half_support": "1",
+        "absolute_projections": [
+          "4891/5000",
+          "469/2500",
+          "4891/5000",
+          "469/2500"
+        ],
+        "nominal_minimum_gap": "109/5000",
+        "error_coefficient": "7407/1000",
+        "strict_radius_limit": "109/37035",
+        "remaining_gap_lower_bound": "20508793546187/1000000000000000"
+      }
+    },
+    {
+      "clique": 2,
+      "box_count": 29,
+      "pair_count_with_diagonal": 435,
+      "worst_radius_edge": {
+        "pair": [
+          5,
+          31
+        ],
+        "half_support": "143/125",
+        "absolute_projections": [
+          "889/1000",
+          "106/125",
+          "5653/5000",
+          "601/1250"
+        ],
+        "nominal_minimum_gap": "67/5000",
+        "error_coefficient": "7679/1000",
+        "strict_radius_limit": "67/38395",
+        "remaining_gap_lower_bound": "12061377837339/1000000000000000"
+      }
+    },
+    {
+      "clique": 3,
+      "box_count": 32,
+      "pair_count_with_diagonal": 528,
+      "worst_radius_edge": {
+        "pair": [
+          221,
+          339
+        ],
+        "half_support": "2967/2525",
+        "absolute_projections": [
+          "27861147/25000000",
+          "8930621/25000000",
+          "116437029/101000000",
+          "20339611/101000000"
+        ],
+        "nominal_minimum_gap": "2242971/101000000",
+        "error_coefficient": "3600391/500000",
+        "strict_radius_limit": "2242971/727278982",
+        "remaining_gap_lower_bound": "1058094969739371631/50500000000000000000"
+      }
+    },
+    {
+      "clique": 4,
+      "box_count": 36,
+      "pair_count_with_diagonal": 666,
+      "worst_radius_edge": {
+        "pair": [
+          163,
+          220
+        ],
+        "half_support": "2627/2525",
+        "absolute_projections": [
+          "17137029/101000000",
+          "103834611/101000000",
+          "2058621/25000000",
+          "25967853/25000000"
+        ],
+        "nominal_minimum_gap": "4246847/2525000000",
+        "error_coefficient": "918/125",
+        "strict_radius_limit": "4246847/18543600000",
+        "remaining_gap_lower_bound": "2535702623219/6312500000000000"
+      }
+    },
+    {
+      "clique": 5,
+      "box_count": 17,
+      "pair_count_with_diagonal": 153,
+      "worst_radius_edge": {
+        "pair": [
+          70,
+          80
+        ],
+        "half_support": "28/25",
+        "absolute_projections": [
+          "53/1000",
+          "443/400",
+          "12961/50000",
+          "26951/25000"
+        ],
+        "nominal_minimum_gap": "1/80",
+        "error_coefficient": "14321/2000",
+        "strict_radius_limit": "25/14321",
+        "remaining_gap_lower_bound": "22503528064661/2000000000000000"
+      }
+    },
+    {
+      "clique": 6,
+      "box_count": 25,
+      "pair_count_with_diagonal": 325,
+      "worst_radius_edge": {
+        "pair": [
+          35,
+          137
+        ],
+        "half_support": "589/505",
+        "absolute_projections": [
+          "5789763/5000000",
+          "827109/5000000",
+          "98425971/101000000",
+          "65341611/101000000"
+        ],
+        "nominal_minimum_gap": "4233937/505000000",
+        "error_coefficient": "3827109/500000",
+        "strict_radius_limit": "4233937/3865380090",
+        "remaining_gap_lower_bound": "356011443774155869/50500000000000000000"
+      }
+    },
+    {
+      "clique": 7,
+      "box_count": 31,
+      "pair_count_with_diagonal": 496,
+      "worst_radius_edge": {
+        "pair": [
+          332,
+          344
+        ],
+        "half_support": "153/145",
+        "absolute_projections": [
+          "1023/5000",
+          "2607/2500",
+          "29337/29000",
+          "4719/14500"
+        ],
+        "nominal_minimum_gap": "897/72500",
+        "error_coefficient": "7419/1000",
+        "strict_radius_limit": "598/358585",
+        "remaining_gap_lower_bound": "321294348623691/29000000000000000"
+      }
+    },
+    {
+      "clique": 8,
+      "box_count": 36,
+      "pair_count_with_diagonal": 666,
+      "worst_radius_edge": {
+        "pair": [
+          59,
+          134
+        ],
+        "half_support": "1",
+        "absolute_projections": [
+          "2881/2900",
+          "2077/29000",
+          "2881/2900",
+          "2077/29000"
+        ],
+        "nominal_minimum_gap": "19/2900",
+        "error_coefficient": "7407/1000",
+        "strict_radius_limit": "190/214803",
+        "remaining_gap_lower_bound": "152555012839423/29000000000000000"
+      }
+    },
+    {
+      "clique": 9,
+      "box_count": 42,
+      "pair_count_with_diagonal": 903,
+      "worst_radius_edge": {
+        "pair": [
+          213,
+          232
+        ],
+        "half_support": "851/725",
+        "absolute_projections": [
+          "1527193/25000000",
+          "28880249/25000000",
+          "13813777/29000000",
+          "30571897/29000000"
+        ],
+        "nominal_minimum_gap": "13472779/725000000",
+        "error_coefficient": "3737/500",
+        "strict_radius_limit": "13472779/5418650000",
+        "remaining_gap_lower_bound": "250563732150793/14500000000000000"
+      }
+    },
+    {
+      "clique": 10,
+      "box_count": 16,
+      "pair_count_with_diagonal": 136,
+      "worst_radius_edge": {
+        "pair": [
+          265,
+          346
+        ],
+        "half_support": "4183/3973",
+        "absolute_projections": [
+          "144062879/137000000",
+          "7927249/137000000",
+          "5083103/29000000",
+          "30115223/29000000"
+        ],
+        "nominal_minimum_gap": "5176509/3973000000",
+        "error_coefficient": "3737103/500000",
+        "strict_radius_limit": "1725503/9898340146",
+        "remaining_gap_lower_bound": "8596291479/1986500000000000000000"
+      }
+    },
+    {
+      "clique": 11,
+      "box_count": 8,
+      "pair_count_with_diagonal": 36,
+      "worst_radius_edge": {
+        "pair": [
+          209,
+          227
+        ],
+        "half_support": "851/725",
+        "absolute_projections": [
+          "1527193/25000000",
+          "28880249/25000000",
+          "13813777/29000000",
+          "30571897/29000000"
+        ],
+        "nominal_minimum_gap": "13472779/725000000",
+        "error_coefficient": "3737/500",
+        "strict_radius_limit": "13472779/5418650000",
+        "remaining_gap_lower_bound": "250563732150793/14500000000000000"
+      }
+    },
+    {
+      "clique": 12,
+      "box_count": 42,
+      "pair_count_with_diagonal": 903,
+      "worst_radius_edge": {
+        "pair": [
+          127,
+          223
+        ],
+        "half_support": "156/145",
+        "absolute_projections": [
+          "976103/5000000",
+          "5157721/5000000",
+          "30439223/29000000",
+          "631897/29000000"
+        ],
+        "nominal_minimum_gap": "760777/29000000",
+        "error_coefficient": "3741603/500000",
+        "strict_radius_limit": "760777/217012974",
+        "remaining_gap_lower_bound": "361473382368708467/14500000000000000000"
+      }
+    }
+  ]
+}

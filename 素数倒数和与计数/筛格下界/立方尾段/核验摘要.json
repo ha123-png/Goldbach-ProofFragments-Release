@@ -1,0 +1,21 @@
+{
+  "anchor": 110485487615,
+  "results": [
+    {
+      "inclusive_prime_range": [
+        4861,
+        9973
+      ],
+      "primes": 579,
+      "pairs": 167331
+    },
+    {
+      "inclusive_prime_range": [
+        4799,
+        9973
+      ],
+      "primes": 584,
+      "pairs": 170236
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+专题相对路径	原件名称或公开出处	原始SHA256	收录方式
+PrimeWindow.lean	PrimeWindow.lean	a8019013d2646cde06c277ce79d059f0a14f495665b502900c0f429cc45658df	原件
+两段端点的尺度归约.md	两段端点的尺度归约.md	364c8c7fec55c6d2b508d1ee17c5c6d95e66dd16b59408f08833b6526d2138f1	摘录端点归约，去除末段外部成果介绍；公开版整理说明与引用
+verification/PrimeWindow.log	PrimeWindow.核验日志.txt	75318a5aabc6506efc956cf8d79eb5fd2c94fca77b271aff466d05deb10e0af7	摘录标准公理审计输出

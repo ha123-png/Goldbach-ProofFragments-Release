@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-03T19:59:35+08:00",
+  "revision": "55253baef7299e961a22428dd0db4c67d68e9a5c",
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "verification": "The two log-rank statements typechecked as written in the public catalogue. The twin-primes frozen statement typechecked as the left side of an equivalence.",
+  "statements_sha256": {
+    "L-log-rank-adjacent-variance": "f091a56acb01aaf77c177543fbd33cde61f4cff83b9a014ef8a76bf4f5340ddb",
+    "L-log-rank-spectral-detection": "48f4000c1da60598622897141137dafb0788e2a889ad3f9d5576009e7de8a1a5",
+    "L-twin-primes-cut-37f3e636d2e8eeb1ebf7d2d4": "391327e600b7bb7e14af537759ea37e72f5deb264c1695b4c4b1d82f2b36cb8f"
+  },
+  "source_files_sha256": {
+    "WindowLagTransfer.lean": "665967ae21ab9dfc12f968e208d3b42acc5c2ba577ea154527942df810ed34fe",
+    "LogRankTransfer.lean": "7e3eed099136c20c945fcad6b6364b9a515ee11493ca4c502928aeef9abdf838",
+    "DyadicGapMass.lean": "38297330aac9f07bb49c613ad3e201deac79b3918dfc4c5b6bf4bd4ac421ed06"
+  },
+  "team_dependency": "GoldbachCircleToolkit.FejerSamplingKit",
+  "team_dependency_olean_sha256": "5bc945829426aa38f554adc44a897ef8ae747f553e4ca1817e0c927f67c4ff66",
+  "exit": 0,
+  "axioms": [
+    "'Conjectures.LogRank.AdjacentVariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Conjectures.LogRank.SpectralDetection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ResultTransfer.gap_mass_iff_window_growth' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

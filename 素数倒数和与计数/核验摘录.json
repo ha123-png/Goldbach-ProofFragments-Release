@@ -1,0 +1,79 @@
+{
+  "GlobalResidualDecision": {
+    "source_sha256": "00a301e387c6a60c557070f0c5757be8faf900f469f5bde7a8e25a5fae97d48c",
+    "exit_code": 0,
+    "wall_seconds": 11.232,
+    "peak_working_set_bytes": 1739526144,
+    "peak_commit_bytes": 4010098688,
+    "archive_source": "精确素数计数/lean/GlobalResidualDecision.lean"
+  },
+  "FirstMacroMerged": {
+    "source_sha256": "6850513d3ca6767a8cf3302311964fa6670a9831898e96c02972925b746eadd8",
+    "exit": 0,
+    "seconds": 84.919,
+    "peak_rss_bytes": 3305111552,
+    "peak_commit_bytes": 11229609984,
+    "archive_source": "端点拼接/lean/FirstMacroMerged.lean"
+  },
+  "RegisteredDirectionFour": {
+    "source_sha256": "9a25b037830ab5986beab1ecc90d2ee1cbd30e24c1e36e5e1c967bd802bd6da3",
+    "exit": 0,
+    "seconds": 65.007,
+    "archive_source": "双窗口计数/lean/RegisteredDirectionFour.lean"
+  },
+  "SmallSlopeBackward": {
+    "exit": 0,
+    "seconds": 24.642,
+    "archive_source": "双窗口计数/lean/SmallSlopeBackward.lean"
+  },
+  "TwoWindowCounts": {
+    "exit": 0,
+    "seconds": 18.464,
+    "archive_source": "双窗口计数/lean/TwoWindowCounts.lean"
+  },
+  "FirstMacroStrict": {
+    "archive_source": "筛格下界/lean/FirstMacroStrict.lean",
+    "source_sha256": "f2894d4fe45aa1ae68139a5aa81bdc3e703bb19a4b4df0914f07a5a003daf348",
+    "exit": 0,
+    "seconds": 26.348,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "TightCriticalCellStrict": {
+    "archive_source": "筛格下界/lean/TightCriticalCellStrict.lean",
+    "source_sha256": "d40236da010434a4d3018671822de61e8d882808829553fd4cee15f09e04475a",
+    "exit": 0,
+    "seconds": 22.29,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Q21ModFiveDecision": {
+    "archive_source": "高段分页证书/lean/Q21ModFiveDecision.lean",
+    "source_sha256": "d3f6211e4f6b22884744a44cdab4f516b502ffd18b86c0ba0346634537859860",
+    "source_exit": 0
+  },
+  "Q21ExportDecisionConsumerProbe": {
+    "archive_source": "高段分页证书/lean/Q21ExportDecisionConsumerProbe.lean",
+    "source_sha256": "081b1af1e42762fda1d2d6b2a3edbdd08d218fc91357884bcbdcc235ef008364",
+    "source_exit": 0
+  },
+  "素数倒数和下界合并文件": {
+    "exit": 1,
+    "wall_seconds_including_lock": 781.379,
+    "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "log_sha256": "442e19ebc6928bc9cf1f0ac9f01f48b7a59e456e75c7ff41f2a3ecaf88230942"
+  },
+  "LmoPageAnchorFinal": {
+    "source_sha256": "183690df5ba09e8d68355ea5eee17f5e97991589c78a05f82886ac70ea8b911a",
+    "exit_code": 0,
+    "wall_seconds": 7.021,
+    "peak_working_set_bytes": 1184182272,
+    "archive_source": "精确素数计数/lean/LmoPageAnchorFinal.lean"
+  }
+}

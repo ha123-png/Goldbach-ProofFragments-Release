@@ -1,0 +1,2 @@
+'QuadraticPrimeFejer.mangoldtCoefficient_eq_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPrimeFejer.mangoldt_scaled_norm_sq_le_gram' depends on axioms: [propext, Classical.choice, Quot.sound]

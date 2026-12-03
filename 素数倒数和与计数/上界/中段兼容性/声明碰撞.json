@@ -1,0 +1,124 @@
+{
+  "mode": "read-only static compatibility audit; no Lean compilation",
+  "scope_audit": {
+    "scope_audit": [
+      {
+        "id": "9615d83b85a862104b973d50",
+        "unmatched_ends": [],
+        "unclosed_scopes": [],
+        "baseline_definitions": {}
+      },
+      {
+        "id": "759a0ee7f6e84185be9fcd56",
+        "unmatched_ends": [],
+        "unclosed_scopes": [],
+        "baseline_definitions": {
+          "MertensUpper759.GoldbachMertensSmooth.baseline": {
+            "line": 1667,
+            "text": "theorem baseline {a b : ℝ} (ha : 2 ≤ a) (hab : a ≤ b) :"
+          },
+          "MertensUpper759.MertensLowerTransfer.mertensConstant": {
+            "line": 1692,
+            "text": "def mertensConstant := Real.eulerMascheroniConstant +"
+          },
+          "MertensUpper759.MertensLowerTransfer.constant_eq": {
+            "line": 1694,
+            "text": "theorem constant_eq : mertensConstant=M := by"
+          }
+        }
+      },
+      {
+        "id": "f59822225344d48a70aa20eb",
+        "unmatched_ends": [],
+        "unclosed_scopes": [],
+        "baseline_definitions": {}
+      },
+      {
+        "id": "f8b359064b599a6e3ae676e9",
+        "unmatched_ends": [],
+        "unclosed_scopes": [],
+        "baseline_definitions": {
+          "MertensMidUpper.GoldbachMertensSmooth.baseline": {
+            "line": 2076,
+            "text": "theorem baseline {a b : ℝ} (ha : 2 ≤ a) (hab : a ≤ b) :"
+          },
+          "MertensMidUpper.MertensLowerTransfer.mertensConstant": {
+            "line": 2101,
+            "text": "def mertensConstant := Real.eulerMascheroniConstant +"
+          },
+          "MertensMidUpper.MertensLowerTransfer.constant_eq": {
+            "line": 2103,
+            "text": "theorem constant_eq : mertensConstant=M := by"
+          }
+        }
+      },
+      {
+        "id": "9f2b88239ba966498cc328f7",
+        "unmatched_ends": [],
+        "unclosed_scopes": [],
+        "baseline_definitions": {
+          "MertensMidUpper.GoldbachMertensSmooth.baseline": {
+            "line": 2076,
+            "text": "theorem baseline {a b : ℝ} (ha : 2 ≤ a) (hab : a ≤ b) :"
+          },
+          "MertensMidUpper.MertensLowerTransfer.mertensConstant": {
+            "line": 2101,
+            "text": "def mertensConstant := Real.eulerMascheroniConstant +"
+          },
+          "MertensMidUpper.MertensLowerTransfer.constant_eq": {
+            "line": 2103,
+            "text": "theorem constant_eq : mertensConstant=M := by"
+          }
+        }
+      }
+    ],
+    "pair_collisions": [
+      {
+        "a": "f8b359064b599a6e3ae676e9",
+        "b": "9f2b88239ba966498cc328f7",
+        "same_declared_names": 90,
+        "sample": [
+          "MertensMidUpper.GoldbachMertensSmooth.baseline",
+          "MertensMidUpper.GoldbachMertensSmooth.baseline_integrable",
+          "MertensMidUpper.GoldbachMertensSum.abel_reciprocal_sum",
+          "MertensMidUpper.GoldbachMertensSum.g",
+          "MertensMidUpper.GoldbachMertensSum.g_continuousOn",
+          "MertensMidUpper.GoldbachMertensSum.theta",
+          "MertensMidUpper.GoldbachMertensSum.theta_mul_g_integrable",
+          "MertensMidUpper.GoldbachMertensSum.w",
+          "MertensMidUpper.GoldbachMertensSum.w_hasDerivAt",
+          "MertensMidUpper.MertensLowerTransfer.constant_eq",
+          "MertensMidUpper.MertensLowerTransfer.mertensConstant",
+          "MertensMidUpper.MertensLowerTransfer.primeSum"
+        ]
+      }
+    ]
+  },
+  "independent_dependency_set_verification": {
+    "roots": [
+      {
+        "root": "Conjectures.Cuts.Task759a0ee7f6e84185be9fcd56",
+        "count": 16
+      },
+      {
+        "root": "Conjectures.Cuts.Taskf8b359064b599a6e3ae676e9",
+        "count": 16
+      },
+      {
+        "root": "Conjectures.Cuts.Task9f2b88239ba966498cc328f7",
+        "count": 16
+      },
+      {
+        "root": "Conjectures.Cuts.Taskf59822225344d48a70aa20eb",
+        "count": 17
+      },
+      {
+        "root": "Conjectures.Cuts.Task9615d83b85a862104b973d50",
+        "count": 17
+      }
+    ],
+    "with_bridge": 17,
+    "transplanted_with_bridge": 16,
+    "transplanted_matches_coordinator_receipt": true
+  }
+}

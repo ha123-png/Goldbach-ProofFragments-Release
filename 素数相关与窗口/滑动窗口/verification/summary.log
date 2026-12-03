@@ -1,0 +1,8 @@
+'GoldbachCircleToolkit.fejerGram_eq_windowAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachCircleToolkit.fejerGram_sub_mean_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachCircleToolkit.fejerGram_sub_mean_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachCircleToolkit.fejerGram_ge_scaled_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachCircleToolkitExamples.fejerWindowFourierDemo' depends on axioms: [propext, Classical.choice, Quot.sound]
+fejer-example-audit: exit=0, elapsed=28.54s
+fejer-boundaries: exit=0, elapsed=35.16s
+4490 exact complex-integer boundary cases passed, lengths 1..4 and widths 1..length+2.

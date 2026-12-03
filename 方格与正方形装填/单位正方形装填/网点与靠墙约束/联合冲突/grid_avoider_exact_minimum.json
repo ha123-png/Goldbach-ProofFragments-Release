@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "anchor_overlap": 40,
+    "split": 4654,
+    "charge": 3155,
+    "grid_projection": 760,
+    "walls": 439,
+    "grid_incircle": 310
+  },
+  "minimum_certified_charge": 315614,
+  "leaf_sha256": "6559b2f2f54a3e8659570fca4d932a5cdeb18cc51fe9e2ebb76b423e0c33e881",
+  "counterexample": null,
+  "undecided_boxes": [],
+  "source_sha256": "be178fb2652eb63b8897d9857aa7c4131aad96389ffc6ce87c18971130c54aad",
+  "node_limit": 1000000,
+  "target": 315614,
+  "minimum_witness": {
+    "center_scaled": [
+      117791891135250,
+      118175523210500,
+      50331648000000
+    ],
+    "half_angle": [
+      19887829,
+      201326592
+    ],
+    "charge": 315614
+  }
+}
